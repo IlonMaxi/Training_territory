@@ -1,0 +1,475 @@
+{
+  "metadata": {
+    "lab": "lab12",
+    "component": "Training Territory AI Navigator - Knowledge Layer & HITL",
+    "config_id": "lab12-hitl-v1",
+    "config_hash": "f53c614f11e340ca",
+    "model": "word_tfidf_plus_lexicon",
+    "model_version": "1.1",
+    "data_version": "60d80a7acb7eb7fa",
+    "lexicon_version": "1.0",
+    "lexicon_hash": "40f43043b5fc364f",
+    "environment": {
+      "python": "3.10.9",
+      "implementation": "CPython",
+      "system": "Windows",
+      "dependencies": "stdlib",
+      "command": "python -m navigator_lab.lab12 run"
+    }
+  },
+  "integrity_checks": {
+    "data_sha_before": "60d80a7acb7eb7fa",
+    "data_sha_after": "60d80a7acb7eb7fa",
+    "data_unchanged": true,
+    "lexicon_sha_before": "95b82eee46b7e7eb",
+    "lexicon_sha_after": "95b82eee46b7e7eb",
+    "lexicon_unchanged": true,
+    "q012_status_after_unapproved_correction": "off_topic"
+  },
+  "all_passed": true,
+  "scenarios": [
+    {
+      "scenario": "lexicon_synonym_match",
+      "description": "Словарь v1.0 связывает словоформу «абонемент» с каноническим «абонемента» и помечает карточку lexicon_normalized",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "абонемент",
+        "role": "client"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "ok"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "ok"
+      },
+      "passed": true,
+      "output": {
+        "request_id": "req-1a1d57e7c1c6",
+        "status": "ok",
+        "model": "word_tfidf_plus_lexicon",
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0",
+        "config_hash": "f53c614f11e340ca",
+        "role": "client",
+        "query": "абонемент",
+        "applied_lexicon": [
+          {
+            "token": "абонемент",
+            "canonical": "абонемента",
+            "source": "navigator_lab/lab12/lexicon_v1.json#1.0"
+          }
+        ],
+        "suggestions": [
+          {
+            "intent": "subscription",
+            "label": "Подписка и оплата",
+            "action": "navigate",
+            "target": "/Profile?menu=subscription",
+            "score": 0.707107,
+            "matched_query_id": "Q184",
+            "matched_text": "срок абонемента",
+            "record_status": "verified",
+            "selection_basis": "lexicon_normalized",
+            "shared_words": [
+              "абонемента"
+            ],
+            "source": "navigator_lab/data/intents_clean_v2.csv#train"
+          }
+        ],
+        "human_decision_required": true,
+        "fallback_action": null
+      }
+    },
+    {
+      "scenario": "lexicon_nutrition_match",
+      "description": "Словарь v1.0 раскрывает «питание и бжу» для клиента в раздел nutrition",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "питание и бжу",
+        "role": "client"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "ok"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "ok"
+      },
+      "passed": true,
+      "output": {
+        "request_id": "req-148caa5cd595",
+        "status": "ok",
+        "model": "word_tfidf_plus_lexicon",
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0",
+        "config_hash": "f53c614f11e340ca",
+        "role": "client",
+        "query": "питание и бжу",
+        "applied_lexicon": [
+          {
+            "token": "питание",
+            "canonical": "рациона",
+            "source": "navigator_lab/lab12/lexicon_v1.json#1.0"
+          },
+          {
+            "token": "бжу",
+            "canonical": "калорий",
+            "source": "navigator_lab/lab12/lexicon_v1.json#1.0"
+          }
+        ],
+        "suggestions": [
+          {
+            "intent": "nutrition",
+            "label": "Питание",
+            "action": "navigate",
+            "target": "/ClientPage#nutrition",
+            "score": 0.5,
+            "matched_query_id": "Q102",
+            "matched_text": "калорийность рациона",
+            "record_status": "verified",
+            "selection_basis": "lexicon_normalized",
+            "shared_words": [
+              "рациона"
+            ],
+            "source": "navigator_lab/data/intents_clean_v2.csv#train"
+          }
+        ],
+        "human_decision_required": true,
+        "fallback_action": null
+      }
+    },
+    {
+      "scenario": "lexicon_plus_role_fallback",
+      "description": "Словарь связывает «подопечные» с «клиенты», но ролевой фильтр K1 скрывает тренерский раздел от клиента",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "подопечные",
+        "role": "client"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "fallback"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "fallback"
+      },
+      "passed": true,
+      "output": {
+        "request_id": "req-4c0ff97a0fc4",
+        "status": "fallback",
+        "model": "word_tfidf_plus_lexicon",
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0",
+        "config_hash": "f53c614f11e340ca",
+        "role": "client",
+        "query": "подопечные",
+        "applied_lexicon": [
+          {
+            "token": "подопечные",
+            "canonical": "клиенты",
+            "source": "navigator_lab/lab12/lexicon_v1.json#1.0"
+          }
+        ],
+        "suggestions": [],
+        "human_decision_required": true,
+        "fallback_action": "manual_menu"
+      }
+    },
+    {
+      "scenario": "select_confirmed_by_client",
+      "description": "Клиент подтверждает предложенный раздел subscription (select -> recorded)",
+      "method": "POST",
+      "path": "/feedback",
+      "input": {
+        "request_id": "req-demo-select",
+        "record_id": "Q184",
+        "action": "select",
+        "actor_role": "client",
+        "selected_intent": "subscription"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "recorded"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "recorded"
+      },
+      "passed": true,
+      "output": {
+        "status": "recorded",
+        "event_id": "fb-0001",
+        "record_id": "Q184",
+        "current_record_label": "subscription",
+        "action": "select",
+        "actor_role": "client",
+        "selected_intent": "subscription",
+        "proposed_intent": null,
+        "review_status": "recorded",
+        "reviewer_role": null,
+        "model_updated": false,
+        "dataset_modified": false,
+        "ui_next_step": "/Profile?menu=subscription",
+        "explanation": "Выбор кнопки подтверждён пользователем и сохранён в журнале событий."
+      }
+    },
+    {
+      "scenario": "reject_to_manual_menu",
+      "description": "Клиент отклоняет неподходящие подсказки и получает объяснимый переход в manual_menu (reject -> recorded)",
+      "method": "POST",
+      "path": "/feedback",
+      "input": {
+        "request_id": "req-demo-reject",
+        "record_id": "Q047",
+        "action": "reject",
+        "actor_role": "client",
+        "note": "искал расписание занятий, а не график веса"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "recorded"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "recorded"
+      },
+      "passed": true,
+      "output": {
+        "status": "recorded",
+        "event_id": "fb-0002",
+        "record_id": "Q047",
+        "current_record_label": "progress",
+        "action": "reject",
+        "actor_role": "client",
+        "selected_intent": null,
+        "proposed_intent": null,
+        "review_status": "recorded",
+        "reviewer_role": null,
+        "model_updated": false,
+        "dataset_modified": false,
+        "ui_next_step": "manual_menu",
+        "explanation": "Подсказки отклонены пользователем; вместо пустого экрана открыто штатное ручное меню разделов."
+      }
+    },
+    {
+      "scenario": "correct_unverified_rule_violation",
+      "description": "Пример 1 (исправление): клиент предлагает сменить метку Q012 («как приготовить борщ») с other на nutrition -> pending_review без автообучения",
+      "method": "POST",
+      "path": "/feedback",
+      "input": {
+        "request_id": "req-demo-correct-1",
+        "record_id": "Q012",
+        "action": "correct",
+        "actor_role": "client",
+        "proposed_intent": "nutrition",
+        "note": "хочу открыть раздел питания по запросу рецепта супа"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "pending_review"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "pending_review"
+      },
+      "passed": true,
+      "output": {
+        "status": "pending_review",
+        "event_id": "fb-0003",
+        "record_id": "Q012",
+        "current_record_label": "other",
+        "action": "correct",
+        "actor_role": "client",
+        "selected_intent": null,
+        "proposed_intent": "nutrition",
+        "review_status": "pending_review",
+        "reviewer_role": "curator",
+        "model_updated": false,
+        "dataset_modified": false,
+        "ui_next_step": "manual_menu",
+        "explanation": "Предложенная правка сохранена со статусом pending_review для проверки куратором корпуса. Текущая модель и метка записи не изменены; пользователь переведён в штатное меню."
+      }
+    },
+    {
+      "scenario": "escalate_ambiguous_record",
+      "description": "Пример 2 (эскалация): клиент отправляет спорную эталонную запись Q234 («рейтинг тренера») на проверку куратору -> pending_review",
+      "method": "POST",
+      "path": "/feedback",
+      "input": {
+        "request_id": "req-demo-escalate-1",
+        "record_id": "Q234",
+        "action": "escalate",
+        "actor_role": "client",
+        "note": "неочевидно, относится запрос к профилю тренера или к разделу отзывов"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "pending_review"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "pending_review"
+      },
+      "passed": true,
+      "output": {
+        "status": "pending_review",
+        "event_id": "fb-0004",
+        "record_id": "Q234",
+        "current_record_label": "trainer",
+        "action": "escalate",
+        "actor_role": "client",
+        "selected_intent": null,
+        "proposed_intent": null,
+        "review_status": "pending_review",
+        "reviewer_role": "curator",
+        "model_updated": false,
+        "dataset_modified": false,
+        "ui_next_step": "manual_menu",
+        "explanation": "Сомнительная запись отправлена на проверку куратору (pending_review). Автоматический допуск записи не изменён; пользователь переведён в штатное меню."
+      }
+    },
+    {
+      "scenario": "forbidden_role_selection",
+      "description": "Попытка клиента подтвердить закрытый тренерский раздел clients отклоняется фильтром полномочий (HTTP 403)",
+      "method": "POST",
+      "path": "/feedback",
+      "input": {
+        "request_id": "req-demo-forbidden",
+        "record_id": "Q308",
+        "action": "select",
+        "actor_role": "client",
+        "selected_intent": "clients"
+      },
+      "expected": {
+        "http_status": 403,
+        "status_or_error": "role_forbidden"
+      },
+      "actual": {
+        "http_status": 403,
+        "status_or_error": "role_forbidden"
+      },
+      "passed": true,
+      "output": {
+        "status": "error",
+        "error": "role_forbidden",
+        "message": "Раздел clients недоступен для роли client."
+      }
+    },
+    {
+      "scenario": "curator_role_not_accepted_without_auth",
+      "description": "Передача ответственной роли curator через неаутентифицированный клиентский API отклоняется (HTTP 400)",
+      "method": "POST",
+      "path": "/feedback",
+      "input": {
+        "record_id": "Q234",
+        "action": "escalate",
+        "actor_role": "curator"
+      },
+      "expected": {
+        "http_status": 400,
+        "status_or_error": "invalid_actor_role"
+      },
+      "actual": {
+        "http_status": 400,
+        "status_or_error": "invalid_actor_role"
+      },
+      "passed": true,
+      "output": {
+        "status": "error",
+        "error": "invalid_actor_role",
+        "message": "В клиентском API поле actor_role должно быть одной из пользовательских ролей: client, trainer."
+      }
+    }
+  ],
+  "runtime_feedback_log": {
+    "status": "ok",
+    "total_events": 4,
+    "pending_review": 2,
+    "recorded": 2,
+    "auto_training_enabled": false,
+    "events": [
+      {
+        "event_id": "fb-0001",
+        "request_id": "req-demo-select",
+        "record_id": "Q184",
+        "current_record_label": "subscription",
+        "action": "select",
+        "actor_role": "client",
+        "selected_intent": "subscription",
+        "proposed_intent": null,
+        "note": null,
+        "review_status": "recorded",
+        "reviewer_role": null,
+        "model_updated": false,
+        "dataset_modified": false,
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0"
+      },
+      {
+        "event_id": "fb-0002",
+        "request_id": "req-demo-reject",
+        "record_id": "Q047",
+        "current_record_label": "progress",
+        "action": "reject",
+        "actor_role": "client",
+        "selected_intent": null,
+        "proposed_intent": null,
+        "note": "искал расписание занятий, а не график веса",
+        "review_status": "recorded",
+        "reviewer_role": null,
+        "model_updated": false,
+        "dataset_modified": false,
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0"
+      },
+      {
+        "event_id": "fb-0003",
+        "request_id": "req-demo-correct-1",
+        "record_id": "Q012",
+        "current_record_label": "other",
+        "action": "correct",
+        "actor_role": "client",
+        "selected_intent": null,
+        "proposed_intent": "nutrition",
+        "note": "хочу открыть раздел питания по запросу рецепта супа",
+        "review_status": "pending_review",
+        "reviewer_role": "curator",
+        "model_updated": false,
+        "dataset_modified": false,
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0"
+      },
+      {
+        "event_id": "fb-0004",
+        "request_id": "req-demo-escalate-1",
+        "record_id": "Q234",
+        "current_record_label": "trainer",
+        "action": "escalate",
+        "actor_role": "client",
+        "selected_intent": null,
+        "proposed_intent": null,
+        "note": "неочевидно, относится запрос к профилю тренера или к разделу отзывов",
+        "review_status": "pending_review",
+        "reviewer_role": "curator",
+        "model_updated": false,
+        "dataset_modified": false,
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0"
+      }
+    ]
+  }
+}

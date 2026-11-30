@@ -85,3 +85,15 @@ python -m unittest navigator_lab.tests -v
 - [Набор сложных и негативных случаев](lab11/cases.md)
 - [Инструкция запуска и проверки](lab11/module_readme.md)
 - [Сохранённые фактические ответы HTTP](results/lab11/api_examples.json)
+
+## ЛР 12. Интеграция знаний и human-in-the-loop
+
+Модуль дополнен предметным словарём `lexicon_v1.json` (v1.0), проверкой статуса эталонов `verified` и контуром обратной связи `POST /feedback` (`select`, `reject`, `correct`, `escalate`) с сохранением событий в `lab12/runtime/feedback.json` без автоматического переобучения. Запуск из `ml_service`: `python -m navigator_lab.lab12 run` и `python -m unittest navigator_lab.lab12.tests -v`.
+
+- [Описание слоя знаний (K1 - K3)](lab12/knowledge_layer.md)
+- [Предметный словарь v1.0](lab12/lexicon_v1.json)
+- [Схема потока и протокол обратной связи](lab12/feedback_protocol.md)
+- [Примеры исправления и эскалации](lab12/correction_and_escalation.md)
+- [Политика проверки и защита данных](lab12/review_policy.md)
+- [Инструкция запуска ЛР 12](lab12/README.md)
+- [Сохранённые фактические ответы HITL](results/lab12/feedback_examples.json)
