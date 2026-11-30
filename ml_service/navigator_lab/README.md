@@ -75,3 +75,13 @@ python -m unittest navigator_lab.tests -v
 - [Матрица трёх альтернатив](lab10/architecture_matrix.md)
 - [Архитектурная схема](lab10/architecture.md)
 - [Решение, инструменты и допущения](lab10/architecture_decision.md)
+
+## ЛР 11. Минимальный ML-модуль навигатора
+
+Реализован автономный модуль и локальный HTTP-сервер (`POST /intent`, `GET /health`) по решению ADR-01 из ЛР 10 без сторонних зависимостей и секретов. Из папки `ml_service` выполните `python -m navigator_lab.lab11 run` и `python -m unittest navigator_lab.lab11.tests -v`.
+
+- [Контракт входа, выхода и ошибок](lab11/contract.md)
+- [Конфигурация без секретов](lab11/config.json)
+- [Набор сложных и негативных случаев](lab11/cases.md)
+- [Инструкция запуска и проверки](lab11/module_readme.md)
+- [Сохранённые фактические ответы HTTP](results/lab11/api_examples.json)

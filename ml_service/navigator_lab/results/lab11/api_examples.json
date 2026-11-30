@@ -1,0 +1,609 @@
+{
+  "metadata": {
+    "lab": "lab11",
+    "component": "Training Territory AI Navigator minimal ML module",
+    "config_id": "lab11-alpha-v1",
+    "config_hash": "269169cc30ae2efa",
+    "model": "word_tfidf_nearest_query",
+    "model_version": "1.0",
+    "data_version": "60d80a7acb7eb7fa",
+    "train_size": 193,
+    "vocab_size": 258,
+    "prompt_template": null,
+    "external_llm": null,
+    "context_source": "navigator_lab/data/intents_clean_v2.csv#train",
+    "environment": {
+      "python": "3.10.9",
+      "implementation": "CPython",
+      "system": "Windows",
+      "dependencies": "stdlib",
+      "command": "python -m navigator_lab.lab11 run"
+    }
+  },
+  "health_check": {
+    "status": "ok",
+    "config_id": "lab11-alpha-v1",
+    "config_hash": "269169cc30ae2efa",
+    "model": "word_tfidf_nearest_query",
+    "model_version": "1.0",
+    "data_version": "60d80a7acb7eb7fa",
+    "train_size": 193,
+    "vocab_size": 258
+  },
+  "all_passed": true,
+  "cases_total": 18,
+  "cases_passed": 18,
+  "examples": [
+    {
+      "case": "normal_client",
+      "description": "Обычный запрос клиента к разделу подписки",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "цена абонемента",
+        "role": "client"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "ok"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "ok"
+      },
+      "passed": true,
+      "output": {
+        "status": "ok",
+        "model": "word_tfidf_nearest_query",
+        "model_version": "1.0",
+        "data_version": "60d80a7acb7eb7fa",
+        "config_hash": "269169cc30ae2efa",
+        "role": "client",
+        "query": "цена абонемента",
+        "suggestions": [
+          {
+            "intent": "subscription",
+            "label": "Подписка и оплата",
+            "action": "navigate",
+            "target": "/Profile?menu=subscription",
+            "score": 0.707107,
+            "matched_query_id": "Q184",
+            "matched_text": "срок абонемента",
+            "shared_words": [
+              "абонемента"
+            ],
+            "source": "navigator_lab/data/intents_clean_v2.csv#train"
+          }
+        ],
+        "human_decision_required": true,
+        "fallback_action": null
+      }
+    },
+    {
+      "case": "multi_suggestions",
+      "description": "Запрос с тремя разными подходящими разделами (отсечение топ-k = 3)",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "когда следующая тренировка",
+        "role": "client"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "ok"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "ok"
+      },
+      "passed": true,
+      "output": {
+        "status": "ok",
+        "model": "word_tfidf_nearest_query",
+        "model_version": "1.0",
+        "data_version": "60d80a7acb7eb7fa",
+        "config_hash": "269169cc30ae2efa",
+        "role": "client",
+        "query": "когда следующая тренировка",
+        "suggestions": [
+          {
+            "intent": "schedule",
+            "label": "Расписание",
+            "action": "navigate",
+            "target": "/ClientPage#schedule",
+            "score": 0.427076,
+            "matched_query_id": "Q078",
+            "matched_text": "когда я тренируюсь",
+            "shared_words": [
+              "когда"
+            ],
+            "source": "navigator_lab/data/intents_clean_v2.csv#train"
+          },
+          {
+            "intent": "subscription",
+            "label": "Подписка и оплата",
+            "action": "navigate",
+            "target": "/Profile?menu=subscription",
+            "score": 0.427076,
+            "matched_query_id": "Q185",
+            "matched_text": "когда заканчивается подписка",
+            "shared_words": [
+              "когда"
+            ],
+            "source": "navigator_lab/data/intents_clean_v2.csv#train"
+          },
+          {
+            "intent": "workout",
+            "label": "Примеры тренировок",
+            "action": "program_search",
+            "target": "/chat#programs",
+            "score": 0.36175,
+            "matched_query_id": "Q295",
+            "matched_text": "нужна тренировка",
+            "shared_words": [
+              "тренировка"
+            ],
+            "source": "navigator_lab/data/intents_clean_v2.csv#train"
+          }
+        ],
+        "human_decision_required": true,
+        "fallback_action": null
+      }
+    },
+    {
+      "case": "role_filter_partial",
+      "description": "Смешанный запрос клиента: тренерский раздел clients исключён до отсечения топ-k",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "прогресс клиентов",
+        "role": "client"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "ok"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "ok"
+      },
+      "passed": true,
+      "output": {
+        "status": "ok",
+        "model": "word_tfidf_nearest_query",
+        "model_version": "1.0",
+        "data_version": "60d80a7acb7eb7fa",
+        "config_hash": "269169cc30ae2efa",
+        "role": "client",
+        "query": "прогресс клиентов",
+        "suggestions": [
+          {
+            "intent": "progress",
+            "label": "Прогресс и замеры",
+            "action": "navigate",
+            "target": "/Profile?menu=progress",
+            "score": 0.507783,
+            "matched_query_id": "Q064",
+            "matched_text": "открой прогресс",
+            "shared_words": [
+              "прогресс"
+            ],
+            "source": "navigator_lab/data/intents_clean_v2.csv#train"
+          }
+        ],
+        "human_decision_required": true,
+        "fallback_action": null
+      }
+    },
+    {
+      "case": "role_trainer_allowed",
+      "description": "Тот же раздел clients для роли тренера доступен",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "клиенты",
+        "role": "trainer"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "ok"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "ok"
+      },
+      "passed": true,
+      "output": {
+        "status": "ok",
+        "model": "word_tfidf_nearest_query",
+        "model_version": "1.0",
+        "data_version": "60d80a7acb7eb7fa",
+        "config_hash": "269169cc30ae2efa",
+        "role": "trainer",
+        "query": "клиенты",
+        "suggestions": [
+          {
+            "intent": "clients",
+            "label": "Мои клиенты",
+            "action": "navigate",
+            "target": "/Profile?menu=clients",
+            "score": 1.0,
+            "matched_query_id": "Q308",
+            "matched_text": "клиенты",
+            "shared_words": [
+              "клиенты"
+            ],
+            "source": "navigator_lab/data/intents_clean_v2.csv#train"
+          }
+        ],
+        "human_decision_required": true,
+        "fallback_action": null
+      }
+    },
+    {
+      "case": "role_blocked_fallback",
+      "description": "Все совпавшие фразы относятся к тренерскому разделу clients при роли client",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "клиенты",
+        "role": "client"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "fallback"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "fallback"
+      },
+      "passed": true,
+      "output": {
+        "status": "fallback",
+        "model": "word_tfidf_nearest_query",
+        "model_version": "1.0",
+        "data_version": "60d80a7acb7eb7fa",
+        "config_hash": "269169cc30ae2efa",
+        "role": "client",
+        "query": "клиенты",
+        "suggestions": [],
+        "human_decision_required": true,
+        "fallback_action": "manual_menu"
+      }
+    },
+    {
+      "case": "off_topic",
+      "description": "Посторонний запрос вне тематики платформы (ближайший сосед other)",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "погода завтра",
+        "role": "client"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "off_topic"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "off_topic"
+      },
+      "passed": true,
+      "output": {
+        "status": "off_topic",
+        "model": "word_tfidf_nearest_query",
+        "model_version": "1.0",
+        "data_version": "60d80a7acb7eb7fa",
+        "config_hash": "269169cc30ae2efa",
+        "role": "client",
+        "query": "погода завтра",
+        "suggestions": [],
+        "human_decision_required": true,
+        "fallback_action": "manual_menu"
+      }
+    },
+    {
+      "case": "word_form_no_match",
+      "description": "Известная граница словесного TF-IDF: словоформа отсутствует в словаре train",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "абонемент",
+        "role": "client"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "no_match"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "no_match"
+      },
+      "passed": true,
+      "output": {
+        "status": "no_match",
+        "model": "word_tfidf_nearest_query",
+        "model_version": "1.0",
+        "data_version": "60d80a7acb7eb7fa",
+        "config_hash": "269169cc30ae2efa",
+        "role": "client",
+        "query": "абонемент",
+        "suggestions": [],
+        "human_decision_required": true,
+        "fallback_action": "manual_menu"
+      }
+    },
+    {
+      "case": "english_no_match",
+      "description": "Запрос на неизвестном для словаря английском языке",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "my schedule",
+        "role": "client"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "no_match"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "no_match"
+      },
+      "passed": true,
+      "output": {
+        "status": "no_match",
+        "model": "word_tfidf_nearest_query",
+        "model_version": "1.0",
+        "data_version": "60d80a7acb7eb7fa",
+        "config_hash": "269169cc30ae2efa",
+        "role": "client",
+        "query": "my schedule",
+        "suggestions": [],
+        "human_decision_required": true,
+        "fallback_action": "manual_menu"
+      }
+    },
+    {
+      "case": "punctuation_no_match",
+      "description": "Строка только из знаков препинания (валидная длина, пустой вектор)",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "?!...",
+        "role": "client"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "no_match"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "no_match"
+      },
+      "passed": true,
+      "output": {
+        "status": "no_match",
+        "model": "word_tfidf_nearest_query",
+        "model_version": "1.0",
+        "data_version": "60d80a7acb7eb7fa",
+        "config_hash": "269169cc30ae2efa",
+        "role": "client",
+        "query": "?!...",
+        "suggestions": [],
+        "human_decision_required": true,
+        "fallback_action": "manual_menu"
+      }
+    },
+    {
+      "case": "empty_query",
+      "description": "Пустая строка после удаления внешних пробелов",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "   "
+      },
+      "expected": {
+        "http_status": 400,
+        "status_or_error": "empty_query"
+      },
+      "actual": {
+        "http_status": 400,
+        "status_or_error": "empty_query"
+      },
+      "passed": true,
+      "output": {
+        "status": "error",
+        "error": "empty_query",
+        "message": "После удаления внешних пробелов запрос должен содержать не менее 1 символа."
+      }
+    },
+    {
+      "case": "query_too_long",
+      "description": "Превышение максимальной длины запроса (501 символ при лимите 500)",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "ааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа"
+      },
+      "expected": {
+        "http_status": 400,
+        "status_or_error": "query_too_long"
+      },
+      "actual": {
+        "http_status": 400,
+        "status_or_error": "query_too_long"
+      },
+      "passed": true,
+      "output": {
+        "status": "error",
+        "error": "query_too_long",
+        "message": "Длина запроса после обрезки пробелов не должна превышать 500 символов."
+      }
+    },
+    {
+      "case": "bad_type",
+      "description": "Число 42 вместо строки в поле text",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": 42
+      },
+      "expected": {
+        "http_status": 400,
+        "status_or_error": "text_must_be_string"
+      },
+      "actual": {
+        "http_status": 400,
+        "status_or_error": "text_must_be_string"
+      },
+      "passed": true,
+      "output": {
+        "status": "error",
+        "error": "text_must_be_string",
+        "message": "Поле text обязательно и должно быть строкой."
+      }
+    },
+    {
+      "case": "invalid_role",
+      "description": "Неизвестная роль пользователя",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "расписание",
+        "role": "admin"
+      },
+      "expected": {
+        "http_status": 400,
+        "status_or_error": "invalid_role"
+      },
+      "actual": {
+        "http_status": 400,
+        "status_or_error": "invalid_role"
+      },
+      "passed": true,
+      "output": {
+        "status": "error",
+        "error": "invalid_role",
+        "message": "Поле role должно принимать одно из значений: client, trainer."
+      }
+    },
+    {
+      "case": "unknown_fields",
+      "description": "Ошибочное имя поля query вместо text",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "query": "расписание"
+      },
+      "expected": {
+        "http_status": 400,
+        "status_or_error": "unknown_fields"
+      },
+      "actual": {
+        "http_status": 400,
+        "status_or_error": "unknown_fields"
+      },
+      "passed": true,
+      "output": {
+        "status": "error",
+        "error": "unknown_fields",
+        "message": "Недопустимые поля запроса: query. Разрешены только text и role."
+      }
+    },
+    {
+      "case": "array_root",
+      "description": "JSON-массив вместо объекта верхнего уровня",
+      "method": "POST",
+      "path": "/intent",
+      "input": [
+        "расписание"
+      ],
+      "expected": {
+        "http_status": 400,
+        "status_or_error": "object_required"
+      },
+      "actual": {
+        "http_status": 400,
+        "status_or_error": "object_required"
+      },
+      "passed": true,
+      "output": {
+        "status": "error",
+        "error": "object_required",
+        "message": "Ожидается JSON-объект с полем text."
+      }
+    },
+    {
+      "case": "invalid_json",
+      "description": "Синтаксически некорректный JSON в теле запроса",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "raw_body": "{\"text\": \"расписание\"",
+        "raw_bytes_len": 31
+      },
+      "expected": {
+        "http_status": 400,
+        "status_or_error": "invalid_json"
+      },
+      "actual": {
+        "http_status": 400,
+        "status_or_error": "invalid_json"
+      },
+      "passed": true,
+      "output": {
+        "status": "error",
+        "error": "invalid_json",
+        "message": "Тело запроса должно быть корректным JSON в кодировке UTF-8."
+      }
+    },
+    {
+      "case": "payload_too_large",
+      "description": "Превышение лимита размера HTTP-тела (более 4096 байт)",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "raw_body": "{\"text\": \"бббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббббб\"}",
+        "raw_bytes_len": 4212
+      },
+      "expected": {
+        "http_status": 400,
+        "status_or_error": "payload_too_large"
+      },
+      "actual": {
+        "http_status": 400,
+        "status_or_error": "payload_too_large"
+      },
+      "passed": true,
+      "output": {
+        "status": "error",
+        "error": "payload_too_large",
+        "message": "Размер тела запроса (4212 байт) превышает лимит 4096 байт."
+      }
+    },
+    {
+      "case": "unknown_path",
+      "description": "Обращение к несуществующему маршруту",
+      "method": "POST",
+      "path": "/unknown",
+      "input": {
+        "text": "расписание"
+      },
+      "expected": {
+        "http_status": 404,
+        "status_or_error": "not_found"
+      },
+      "actual": {
+        "http_status": 404,
+        "status_or_error": "not_found"
+      },
+      "passed": true,
+      "output": {
+        "status": "error",
+        "error": "not_found",
+        "message": "Маршрут /unknown не найден."
+      }
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "config_id": "lab11-alpha-v1",
+  "model": "word_tfidf_nearest_query",
+  "model_version": "1.0",
+  "data_path": "../data/intents_clean_v2.csv",
+  "data_version": "60d80a7acb7eb7fa",
+  "train_split": "train",
+  "k": 3,
+  "score_digits": 6,
+  "min_query_chars": 1,
+  "max_query_chars": 500,
+  "max_body_bytes": 4096,
+  "allowed_roles": [
+    "client",
+    "trainer"
+  ],
+  "default_role": "client",
+  "off_topic_label": "other",
+  "fallback_action": "manual_menu",
+  "human_decision_required": true,
+  "host": "127.0.0.1",
+  "port": 8765,
+  "destinations": {
+    "workout": {
+      "label": "Примеры тренировок",
+      "action": "program_search",
+      "routes": {
+        "client": "/chat#programs",
+        "trainer": "/chat#programs"
+      },
+      "roles": [
+        "client",
+        "trainer"
+      ]
+    },
+    "schedule": {
+      "label": "Расписание",
+      "action": "navigate",
+      "routes": {
+        "client": "/ClientPage#schedule",
+        "trainer": "/TrainerPage#schedule"
+      },
+      "roles": [
+        "client",
+        "trainer"
+      ]
+    },
+    "progress": {
+      "label": "Прогресс и замеры",
+      "action": "navigate",
+      "routes": {
+        "client": "/Profile?menu=progress",
+        "trainer": "/Profile?menu=progress"
+      },
+      "roles": [
+        "client",
+        "trainer"
+      ]
+    },
+    "nutrition": {
+      "label": "Питание",
+      "action": "navigate",
+      "routes": {
+        "client": "/ClientPage#nutrition"
+      },
+      "roles": [
+        "client"
+      ]
+    },
+    "chat": {
+      "label": "Чат с тренером",
+      "action": "navigate",
+      "routes": {
+        "client": "/Profile?menu=chat",
+        "trainer": "/Profile?menu=chat"
+      },
+      "roles": [
+        "client",
+        "trainer"
+      ]
+    },
+    "trainer": {
+      "label": "Мой тренер",
+      "action": "navigate",
+      "routes": {
+        "client": "/Profile?menu=trainer",
+        "trainer": "/Profile?menu=trainer"
+      },
+      "roles": [
+        "client",
+        "trainer"
+      ]
+    },
+    "clients": {
+      "label": "Мои клиенты",
+      "action": "navigate",
+      "routes": {
+        "trainer": "/Profile?menu=clients"
+      },
+      "roles": [
+        "trainer"
+      ]
+    },
+    "subscription": {
+      "label": "Подписка и оплата",
+      "action": "navigate",
+      "routes": {
+        "client": "/Profile?menu=subscription",
+        "trainer": "/Profile?menu=subscription"
+      },
+      "roles": [
+        "client",
+        "trainer"
+      ]
+    },
+    "settings": {
+      "label": "Настройки профиля",
+      "action": "navigate",
+      "routes": {
+        "client": "/Profile?menu=settings",
+        "trainer": "/Profile?menu=settings"
+      },
+      "roles": [
+        "client",
+        "trainer"
+      ]
+    },
+    "support": {
+      "label": "Поддержка",
+      "action": "navigate",
+      "routes": {
+        "client": "/Profile?menu=support",
+        "trainer": "/Profile?menu=support"
+      },
+      "roles": [
+        "client",
+        "trainer"
+      ]
+    },
+    "feedback": {
+      "label": "Оставить отзыв",
+      "action": "navigate",
+      "routes": {
+        "client": "/Profile?menu=feedback",
+        "trainer": "/Profile?menu=feedback"
+      },
+      "roles": [
+        "client",
+        "trainer"
+      ]
+    }
+  }
+}
