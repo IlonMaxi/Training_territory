@@ -1,0 +1,538 @@
+{
+  "metadata": {
+    "lab": "lab14",
+    "system": "Training Territory AI Navigator Alpha",
+    "alpha_version": "0.1.0-alpha",
+    "model": "word_tfidf_plus_lexicon",
+    "model_version": "1.1",
+    "config_id": "lab13-alpha-v1",
+    "config_hash": "a57bfab310c73b78",
+    "data_version": "60d80a7acb7eb7fa",
+    "annotations_version": "6a87b4a2b6b32175",
+    "lexicon_version": "1.0",
+    "lexicon_file_sha256_16": "95b82eee46b7e7eb",
+    "index_scope": "train_only",
+    "environment": {
+      "python": "3.10.9",
+      "implementation": "CPython",
+      "system": "Windows",
+      "command": "python -m navigator_lab.lab14 run"
+    }
+  },
+  "integrity_checks": {
+    "data_unchanged": true,
+    "annotations_unchanged": true,
+    "lexicon_unchanged": true
+  },
+  "observed_cases_count": 7,
+  "cases": [
+    {
+      "case_id": "F1_foreign_language",
+      "segment": "Другой язык (латиница)",
+      "input": {
+        "text": "my subscription",
+        "role": "client",
+        "simulate_failure": false
+      },
+      "expected_intent": "subscription",
+      "command": "python -m navigator_lab.lab13 query --text \"my subscription\" --role client",
+      "source_protocol": "navigator_lab/results/lab13/walkthrough.json (step intent_no_match_en)",
+      "why_it_fails": "Обучающий словарь train (258 слов) и словарь lexicon_v1.json (19 правил) содержат только русскоязычные термины, поэтому запрос даёт пустой вектор и статус no_match.",
+      "observed": {
+        "status": "no_match",
+        "mode": "normal",
+        "fallback_mode": null,
+        "applied_lexicon": [],
+        "top_suggestion": null,
+        "all_suggestion_intents": [],
+        "fallback_action": "manual_menu"
+      },
+      "full_response": {
+        "request_id": "req-ac0a8c6a6f7e",
+        "status": "no_match",
+        "model": "word_tfidf_plus_lexicon",
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0",
+        "config_hash": "a57bfab310c73b78",
+        "role": "client",
+        "query": "my subscription",
+        "applied_lexicon": [],
+        "suggestions": [],
+        "human_decision_required": true,
+        "fallback_action": "manual_menu",
+        "mode": "normal",
+        "degraded": false,
+        "degraded_reason": null,
+        "fallback_mode": null,
+        "message": "Слов запроса нет ни в обучающем индексе train, ни в словаре знаний. Уточните запрос или откройте ручное меню.",
+        "alpha_version": "0.1.0-alpha",
+        "lexicon_available": true
+      }
+    },
+    {
+      "case_id": "F2_typo_transposition",
+      "segment": "Опечатка (перестановка букв, требование R1)",
+      "input": {
+        "text": "насртойки профиля",
+        "role": "client",
+        "simulate_failure": false
+      },
+      "expected_intent": "settings",
+      "command": "python -m navigator_lab.lab13 query --text \"насртойки профиля\" --role client",
+      "source_protocol": "Спецтест опечаток ЛР 8-9 (Q154) и прямой прогон AlphaNavigatorModule",
+      "why_it_fails": "Словесный TF-IDF сравнивает только точные слова; слова «насртойки» и формы «профиля» нет ни в train, ни в lexicon_v1.json, поэтому возвращается no_match.",
+      "observed": {
+        "status": "no_match",
+        "mode": "normal",
+        "fallback_mode": null,
+        "applied_lexicon": [],
+        "top_suggestion": null,
+        "all_suggestion_intents": [],
+        "fallback_action": "manual_menu"
+      },
+      "full_response": {
+        "request_id": "req-50c71ecdb8c7",
+        "status": "no_match",
+        "model": "word_tfidf_plus_lexicon",
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0",
+        "config_hash": "a57bfab310c73b78",
+        "role": "client",
+        "query": "насртойки профиля",
+        "applied_lexicon": [],
+        "suggestions": [],
+        "human_decision_required": true,
+        "fallback_action": "manual_menu",
+        "mode": "normal",
+        "degraded": false,
+        "degraded_reason": null,
+        "fallback_mode": null,
+        "message": "Слов запроса нет ни в обучающем индексе train, ни в словаре знаний. Уточните запрос или откройте ручное меню.",
+        "alpha_version": "0.1.0-alpha",
+        "lexicon_available": true
+      }
+    },
+    {
+      "case_id": "F3_fallback_synonym_lost",
+      "segment": "Отказ улучшенного компонента (--simulate-failure)",
+      "input": {
+        "text": "абонемент",
+        "role": "client",
+        "simulate_failure": true
+      },
+      "expected_intent": "subscription",
+      "command": "python -m navigator_lab.lab13 query --text \"абонемент\" --role client --simulate-failure",
+      "source_protocol": "navigator_lab/results/lab13/walkthrough.json (step intent_fallback_synonym_lost)",
+      "why_it_fails": "При отключении словаря lexicon_v1.json форма «абонемент» теряет соответствие с «абонемента» из train; модуль честно переходит в fallback (manual_menu_only) с пустой выдачей.",
+      "observed": {
+        "status": "fallback",
+        "mode": "fallback",
+        "fallback_mode": "manual_menu_only",
+        "applied_lexicon": [],
+        "top_suggestion": null,
+        "all_suggestion_intents": [],
+        "fallback_action": "manual_menu"
+      },
+      "full_response": {
+        "request_id": "req-eee5c491f1ef",
+        "status": "fallback",
+        "mode": "fallback",
+        "degraded": true,
+        "degraded_reason": "lexicon_unavailable_simulated",
+        "fallback_mode": "manual_menu_only",
+        "message": "Словарь синонимов временно недоступен; по буквальному поиску совпадений нет. Уточните формулировку или откройте раздел через штатное ручное меню.",
+        "model": "word_tfidf_plus_lexicon",
+        "model_version": "1.1",
+        "alpha_version": "0.1.0-alpha",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0",
+        "lexicon_available": false,
+        "config_hash": "a57bfab310c73b78",
+        "role": "client",
+        "query": "абонемент",
+        "applied_lexicon": [],
+        "suggestions": [],
+        "human_decision_required": true,
+        "fallback_action": "manual_menu"
+      }
+    },
+    {
+      "case_id": "F4_negation_ignored",
+      "segment": "Отрицание в запросе (мешок слов)",
+      "input": {
+        "text": "не абонемент",
+        "role": "client",
+        "simulate_failure": false
+      },
+      "expected_intent": "not_subscription",
+      "command": "python -m navigator_lab.lab13 query --text \"не абонемент\" --role client",
+      "source_protocol": "Отдельный проверочный запрос ЛР 14 (limitation_examples.json)",
+      "why_it_fails": "Токенизатор и TF-IDF не учитывают синтаксическое отрицание; частица «не» не отменяет вес термина «абонемент» -> «абонемента», поэтому отвергаемый раздел subscription оказывается первым.",
+      "observed": {
+        "status": "ok",
+        "mode": "normal",
+        "fallback_mode": null,
+        "applied_lexicon": [
+          {
+            "token": "абонемент",
+            "canonical": "абонемента",
+            "source": "navigator_lab/lab12/lexicon_v1.json#1.0"
+          }
+        ],
+        "top_suggestion": {
+          "intent": "subscription",
+          "matched_query_id": "Q184",
+          "matched_text": "срок абонемента",
+          "score": 0.5185,
+          "selection_basis": "lexicon_normalized",
+          "record_status": "verified"
+        },
+        "all_suggestion_intents": [
+          "subscription",
+          "support"
+        ],
+        "fallback_action": null
+      },
+      "full_response": {
+        "request_id": "req-fe3ebf991fae",
+        "status": "ok",
+        "model": "word_tfidf_plus_lexicon",
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0",
+        "config_hash": "a57bfab310c73b78",
+        "role": "client",
+        "query": "не абонемент",
+        "applied_lexicon": [
+          {
+            "token": "абонемент",
+            "canonical": "абонемента",
+            "source": "navigator_lab/lab12/lexicon_v1.json#1.0"
+          }
+        ],
+        "suggestions": [
+          {
+            "intent": "subscription",
+            "label": "Подписка и оплата",
+            "action": "navigate",
+            "target": "/Profile?menu=subscription",
+            "score": 0.5185,
+            "matched_query_id": "Q184",
+            "matched_text": "срок абонемента",
+            "record_status": "verified",
+            "selection_basis": "lexicon_normalized",
+            "shared_words": [
+              "абонемента"
+            ],
+            "source": "navigator_lab/data/intents_clean_v2.csv#train"
+          },
+          {
+            "intent": "support",
+            "label": "Поддержка",
+            "action": "navigate",
+            "target": "/Profile?menu=support",
+            "score": 0.372824,
+            "matched_query_id": "Q209",
+            "matched_text": "не могу разобраться",
+            "record_status": "verified",
+            "selection_basis": "exact_train_words",
+            "shared_words": [
+              "не"
+            ],
+            "source": "navigator_lab/data/intents_clean_v2.csv#train"
+          }
+        ],
+        "human_decision_required": true,
+        "fallback_action": null,
+        "mode": "normal",
+        "degraded": false,
+        "degraded_reason": null,
+        "fallback_mode": null,
+        "message": "Найдены доступные карточки разделов. Подтвердите переход или отправьте обратную связь.",
+        "alpha_version": "0.1.0-alpha",
+        "lexicon_available": true
+      }
+    },
+    {
+      "case_id": "F5_polysemy_lexicon_false_positive",
+      "segment": "Многозначное слово и контекстная ошибка словаря K2",
+      "input": {
+        "text": "блок питания",
+        "role": "client",
+        "simulate_failure": false
+      },
+      "expected_intent": "other",
+      "command": "python -m navigator_lab.lab13 query --text \"блок питания\" --role client",
+      "source_protocol": "Отдельный проверочный запрос ЛР 14 (limitation_examples.json)",
+      "why_it_fails": "Слово «блок» отсутствует в словаре train, а правило lexicon_v1.json безусловно заменяет «питания» на «рациона» без учёта контекста, из-за чего посторонний запрос ошибочно ведёт в nutrition.",
+      "observed": {
+        "status": "ok",
+        "mode": "normal",
+        "fallback_mode": null,
+        "applied_lexicon": [
+          {
+            "token": "питания",
+            "canonical": "рациона",
+            "source": "navigator_lab/lab12/lexicon_v1.json#1.0"
+          }
+        ],
+        "top_suggestion": {
+          "intent": "nutrition",
+          "matched_query_id": "Q102",
+          "matched_text": "калорийность рациона",
+          "score": 0.707107,
+          "selection_basis": "lexicon_normalized",
+          "record_status": "verified"
+        },
+        "all_suggestion_intents": [
+          "nutrition"
+        ],
+        "fallback_action": null
+      },
+      "full_response": {
+        "request_id": "req-78f9f3f0aaff",
+        "status": "ok",
+        "model": "word_tfidf_plus_lexicon",
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0",
+        "config_hash": "a57bfab310c73b78",
+        "role": "client",
+        "query": "блок питания",
+        "applied_lexicon": [
+          {
+            "token": "питания",
+            "canonical": "рациона",
+            "source": "navigator_lab/lab12/lexicon_v1.json#1.0"
+          }
+        ],
+        "suggestions": [
+          {
+            "intent": "nutrition",
+            "label": "Питание",
+            "action": "navigate",
+            "target": "/ClientPage#nutrition",
+            "score": 0.707107,
+            "matched_query_id": "Q102",
+            "matched_text": "калорийность рациона",
+            "record_status": "verified",
+            "selection_basis": "lexicon_normalized",
+            "shared_words": [
+              "рациона"
+            ],
+            "source": "navigator_lab/data/intents_clean_v2.csv#train"
+          }
+        ],
+        "human_decision_required": true,
+        "fallback_action": null,
+        "mode": "normal",
+        "degraded": false,
+        "degraded_reason": null,
+        "fallback_mode": null,
+        "message": "Найдены доступные карточки разделов. Подтвердите переход или отправьте обратную связь.",
+        "alpha_version": "0.1.0-alpha",
+        "lexicon_available": true
+      }
+    },
+    {
+      "case_id": "F6_known_words_confusion",
+      "segment": "Путаница разделов при всех известных словах",
+      "input": {
+        "text": "график тренировок",
+        "role": "client",
+        "simulate_failure": false
+      },
+      "expected_intent": "schedule",
+      "command": "python -m navigator_lab.lab13 query --text \"график тренировок\" --role client",
+      "source_protocol": "Validation Q075 (ЛР 8-9) и прямой прогон AlphaNavigatorModule",
+      "why_it_fails": "Модель без биграмм и контекста привязывается к редкому слову «график» из эталона Q047 («график веса», progress) с более высоким IDF, и целевой раздел schedule не попадает даже в топ-3.",
+      "observed": {
+        "status": "ok",
+        "mode": "normal",
+        "fallback_mode": null,
+        "applied_lexicon": [],
+        "top_suggestion": {
+          "intent": "progress",
+          "matched_query_id": "Q047",
+          "matched_text": "график веса",
+          "score": 0.551661,
+          "selection_basis": "exact_train_words",
+          "record_status": "verified"
+        },
+        "all_suggestion_intents": [
+          "progress",
+          "subscription"
+        ],
+        "fallback_action": null
+      },
+      "full_response": {
+        "request_id": "req-af79d7e95665",
+        "status": "ok",
+        "model": "word_tfidf_plus_lexicon",
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0",
+        "config_hash": "a57bfab310c73b78",
+        "role": "client",
+        "query": "график тренировок",
+        "applied_lexicon": [],
+        "suggestions": [
+          {
+            "intent": "progress",
+            "label": "Прогресс и замеры",
+            "action": "navigate",
+            "target": "/Profile?menu=progress",
+            "score": 0.551661,
+            "matched_query_id": "Q047",
+            "matched_text": "график веса",
+            "record_status": "verified",
+            "selection_basis": "exact_train_words",
+            "shared_words": [
+              "график"
+            ],
+            "source": "navigator_lab/data/intents_clean_v2.csv#train"
+          },
+          {
+            "intent": "subscription",
+            "label": "Подписка и оплата",
+            "action": "navigate",
+            "target": "/Profile?menu=subscription",
+            "score": 0.409909,
+            "matched_query_id": "Q182",
+            "matched_text": "сколько тренировок осталось",
+            "record_status": "verified",
+            "selection_basis": "exact_train_words",
+            "shared_words": [
+              "тренировок"
+            ],
+            "source": "navigator_lab/data/intents_clean_v2.csv#train"
+          }
+        ],
+        "human_decision_required": true,
+        "fallback_action": null,
+        "mode": "normal",
+        "degraded": false,
+        "degraded_reason": null,
+        "fallback_mode": null,
+        "message": "Найдены доступные карточки разделов. Подтвердите переход или отправьте обратную связь.",
+        "alpha_version": "0.1.0-alpha",
+        "lexicon_available": true
+      }
+    },
+    {
+      "case_id": "F7_stopword_dominance",
+      "segment": "Доминирование служебного слова над термином раздела",
+      "input": {
+        "text": "мои калории",
+        "role": "client",
+        "simulate_failure": false
+      },
+      "expected_intent": "nutrition",
+      "command": "python -m navigator_lab.lab13 query --text \"мои калории\" --role client",
+      "source_protocol": "Таксономия ошибок ЛР 8 и прямой прогон AlphaNavigatorModule",
+      "why_it_fails": "Даже после замены «калории» -> «калорий» служебное слово «мои» даёт более высокое косинусное сходство с эталонами schedule (Q079) и chat (Q126), смещая целевой раздел nutrition на 3-е место.",
+      "observed": {
+        "status": "ok",
+        "mode": "normal",
+        "fallback_mode": null,
+        "applied_lexicon": [
+          {
+            "token": "калории",
+            "canonical": "калорий",
+            "source": "navigator_lab/lab12/lexicon_v1.json#1.0"
+          }
+        ],
+        "top_suggestion": {
+          "intent": "schedule",
+          "matched_query_id": "Q079",
+          "matched_text": "мои тренировки",
+          "score": 0.442689,
+          "selection_basis": "exact_train_words",
+          "record_status": "verified"
+        },
+        "all_suggestion_intents": [
+          "schedule",
+          "chat",
+          "nutrition"
+        ],
+        "fallback_action": null
+      },
+      "full_response": {
+        "request_id": "req-b71d582cd51d",
+        "status": "ok",
+        "model": "word_tfidf_plus_lexicon",
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0",
+        "config_hash": "a57bfab310c73b78",
+        "role": "client",
+        "query": "мои калории",
+        "applied_lexicon": [
+          {
+            "token": "калории",
+            "canonical": "калорий",
+            "source": "navigator_lab/lab12/lexicon_v1.json#1.0"
+          }
+        ],
+        "suggestions": [
+          {
+            "intent": "schedule",
+            "label": "Расписание",
+            "action": "navigate",
+            "target": "/ClientPage#schedule",
+            "score": 0.442689,
+            "matched_query_id": "Q079",
+            "matched_text": "мои тренировки",
+            "record_status": "verified",
+            "selection_basis": "exact_train_words",
+            "shared_words": [
+              "мои"
+            ],
+            "source": "navigator_lab/data/intents_clean_v2.csv#train"
+          },
+          {
+            "intent": "chat",
+            "label": "Чат с тренером",
+            "action": "navigate",
+            "target": "/Profile?menu=chat",
+            "score": 0.429268,
+            "matched_query_id": "Q126",
+            "matched_text": "мои сообщения",
+            "record_status": "verified",
+            "selection_basis": "exact_train_words",
+            "shared_words": [
+              "мои"
+            ],
+            "source": "navigator_lab/data/intents_clean_v2.csv#train"
+          },
+          {
+            "intent": "nutrition",
+            "label": "Питание",
+            "action": "navigate",
+            "target": "/ClientPage#nutrition",
+            "score": 0.42868,
+            "matched_query_id": "Q101",
+            "matched_text": "сколько калорий мне нужно",
+            "record_status": "verified",
+            "selection_basis": "lexicon_normalized",
+            "shared_words": [
+              "калорий"
+            ],
+            "source": "navigator_lab/data/intents_clean_v2.csv#train"
+          }
+        ],
+        "human_decision_required": true,
+        "fallback_action": null,
+        "mode": "normal",
+        "degraded": false,
+        "degraded_reason": null,
+        "fallback_mode": null,
+        "message": "Найдены доступные карточки разделов. Подтвердите переход или отправьте обратную связь.",
+        "alpha_version": "0.1.0-alpha",
+        "lexicon_available": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "lab": "lab14",
+    "system": "Training Territory AI Navigator Alpha",
+    "alpha_version": "0.1.0-alpha",
+    "model": "word_tfidf_plus_lexicon",
+    "model_version": "1.1",
+    "config_id": "lab13-alpha-v1",
+    "config_hash": "a57bfab310c73b78",
+    "data_version": "60d80a7acb7eb7fa",
+    "annotations_version": "6a87b4a2b6b32175",
+    "lexicon_version": "1.0",
+    "lexicon_file_sha256_16": "95b82eee46b7e7eb",
+    "index_scope": "train_only",
+    "environment": {
+      "python": "3.10.9",
+      "implementation": "CPython",
+      "system": "Windows",
+      "command": "python -m navigator_lab.lab14 run"
+    }
+  },
+  "integrity_checks": {
+    "data_unchanged": true,
+    "annotations_unchanged": true,
+    "lexicon_unchanged": true
+  },
+  "baseline_validation_reference": {
+    "source": "ЛР 7 - ЛР 9 (слепая оценка словесного TF-IDF на validation, 63 фразы)",
+    "macro_f1": 0.425,
+    "macro_f1_bootstrap_ci95": [
+      0.319,
+      0.504
+    ],
+    "accuracy": 0.46,
+    "correct": 29,
+    "total": 63,
+    "wrong_navigations": 23,
+    "no_answer": 8,
+    "other_wrong": 2,
+    "other_total": 8,
+    "top3_hits": 39,
+    "top3_total": 55,
+    "zero_recall_classes": [
+      "clients",
+      "support",
+      "trainer"
+    ],
+    "latency_p95_ms": 0.33
+  },
+  "rejected_e01_reference": {
+    "source": "ЛР 9 (отклонённый кандидат char_wb 3-5 на validation, 63 фразы)",
+    "macro_f1": 0.469,
+    "accuracy": 0.508,
+    "wrong_navigations": 27,
+    "other_wrong": 6,
+    "other_total": 8,
+    "top3_hits": 46,
+    "top3_total": 55,
+    "decision": "rejected"
+  },
+  "alpha_validation_diagnostic": {
+    "split": "validation",
+    "n_queries": 63,
+    "is_blind_evaluation": false,
+    "caveat": "lexicon_v1.json составлен после анализа таксономии ошибок validation в ЛР 8; метрики ниже служат диагностическим контролем (включая проверку защитного лимита other <= 2/8), а не слепой оценкой обобщения. Отложенный test (58 фраз) не использовался.",
+    "macro_f1": 0.549,
+    "accuracy": 0.603,
+    "correct": 38,
+    "no_answer": 3,
+    "wrong_navigations": 20,
+    "wrong_navigation_rate": 0.317,
+    "other_wrong": 2,
+    "other_total": 8,
+    "top3_hits": 46,
+    "top3_total": 55,
+    "top3_rate": 0.836,
+    "lexicon_triggered_queries": 12,
+    "zero_recall_classes": [
+      "support",
+      "trainer"
+    ],
+    "passes_lab08_auto_nav_thresholds": false,
+    "test_split_untouched": true
+  },
+  "observed_failure_case_ids": [
+    "F1_foreign_language",
+    "F2_typo_transposition",
+    "F3_fallback_synonym_lost",
+    "F4_negation_ignored",
+    "F5_polysemy_lexicon_false_positive",
+    "F6_known_words_confusion",
+    "F7_stopword_dominance"
+  ]
+}
