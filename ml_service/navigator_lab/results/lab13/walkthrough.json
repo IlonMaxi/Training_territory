@@ -1,0 +1,524 @@
+{
+  "metadata": {
+    "lab": "lab13",
+    "component": "Training Territory AI Navigator - Alpha Demonstrator",
+    "alpha_version": "0.1.0-alpha",
+    "config_id": "lab13-alpha-v1",
+    "config_hash": "a57bfab310c73b78",
+    "model": "word_tfidf_plus_lexicon",
+    "model_version": "1.1",
+    "data_version": "60d80a7acb7eb7fa",
+    "lexicon_version": "1.0",
+    "lexicon_hash": "40f43043b5fc364f",
+    "index_scope": "train_only",
+    "offline_evaluation_reference": {
+      "split": "validation (63 queries, separate from interactive demo)",
+      "baseline_word_tfidf_macro_f1": 0.425,
+      "baseline_word_tfidf_accuracy": 0.46,
+      "off_topic_wrong_navigations": "2/8",
+      "top3_hit": "39/55"
+    },
+    "cast_duration_seconds": 25.6,
+    "gif_generated": true,
+    "environment": {
+      "python": "3.10.9",
+      "implementation": "CPython",
+      "system": "Windows",
+      "dependencies": "stdlib (+ optional Pillow for GIF)",
+      "command": "python -m navigator_lab.lab13.record_demo"
+    }
+  },
+  "integrity_checks": {
+    "data_sha_before": "60d80a7acb7eb7fa",
+    "data_sha_after": "60d80a7acb7eb7fa",
+    "data_unchanged": true,
+    "lexicon_sha_before": "95b82eee46b7e7eb",
+    "lexicon_sha_after": "95b82eee46b7e7eb",
+    "lexicon_unchanged": true
+  },
+  "all_passed": true,
+  "steps": [
+    {
+      "step_id": "health_normal",
+      "title": "Проверка готовности локального Alpha API (/health)",
+      "server_mode": "normal",
+      "method": "GET",
+      "path": "/health",
+      "input": null,
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "ok"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "ok"
+      },
+      "latency_ms": 3.0,
+      "passed": true,
+      "output": {
+        "status": "ok",
+        "config_id": "lab13-alpha-v1",
+        "config_hash": "a57bfab310c73b78",
+        "model": "word_tfidf_plus_lexicon",
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0",
+        "lexicon_hash": "40f43043b5fc364f",
+        "train_size": 193,
+        "verified_train_size": 193,
+        "vocab_size": 258,
+        "feedback_events": 0,
+        "pending_review_events": 0,
+        "alpha_version": "0.1.0-alpha",
+        "mode": "normal",
+        "simulate_failure": false,
+        "lexicon_available": true,
+        "degraded_reason": null,
+        "index_scope": "train_only"
+      }
+    },
+    {
+      "step_id": "intent_normal_lexicon",
+      "title": "Нормальный запрос со словарём знаний («абонемент»)",
+      "server_mode": "normal",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "абонемент",
+        "role": "client"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "ok"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "ok"
+      },
+      "latency_ms": 2.0,
+      "passed": true,
+      "output": {
+        "request_id": "req-c90630c824f1",
+        "status": "ok",
+        "model": "word_tfidf_plus_lexicon",
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0",
+        "config_hash": "a57bfab310c73b78",
+        "role": "client",
+        "query": "абонемент",
+        "applied_lexicon": [
+          {
+            "token": "абонемент",
+            "canonical": "абонемента",
+            "source": "navigator_lab/lab12/lexicon_v1.json#1.0"
+          }
+        ],
+        "suggestions": [
+          {
+            "intent": "subscription",
+            "label": "Подписка и оплата",
+            "action": "navigate",
+            "target": "/Profile?menu=subscription",
+            "score": 0.707107,
+            "matched_query_id": "Q184",
+            "matched_text": "срок абонемента",
+            "record_status": "verified",
+            "selection_basis": "lexicon_normalized",
+            "shared_words": [
+              "абонемента"
+            ],
+            "source": "navigator_lab/data/intents_clean_v2.csv#train"
+          }
+        ],
+        "human_decision_required": true,
+        "fallback_action": null,
+        "mode": "normal",
+        "degraded": false,
+        "degraded_reason": null,
+        "fallback_mode": null,
+        "message": "Найдены доступные карточки разделов. Подтвердите переход или отправьте обратную связь.",
+        "alpha_version": "0.1.0-alpha",
+        "lexicon_available": true
+      }
+    },
+    {
+      "step_id": "feedback_select_normal",
+      "title": "Подтверждение выбора карточки клиентом (select -> /Profile?menu=subscription)",
+      "server_mode": "normal",
+      "method": "POST",
+      "path": "/feedback",
+      "input": {
+        "request_id": "req-c90630c824f1",
+        "record_id": "Q184",
+        "action": "select",
+        "actor_role": "client",
+        "selected_intent": "subscription"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "recorded"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "recorded"
+      },
+      "latency_ms": 3.86,
+      "passed": true,
+      "output": {
+        "status": "recorded",
+        "event_id": "fb-0001",
+        "record_id": "Q184",
+        "current_record_label": "subscription",
+        "action": "select",
+        "actor_role": "client",
+        "selected_intent": "subscription",
+        "proposed_intent": null,
+        "review_status": "recorded",
+        "reviewer_role": null,
+        "model_updated": false,
+        "dataset_modified": false,
+        "ui_next_step": "/Profile?menu=subscription",
+        "explanation": "Выбор кнопки подтверждён пользователем и сохранён в журнале событий."
+      }
+    },
+    {
+      "step_id": "intent_empty_error",
+      "title": "Ошибка ввода: пустая строка после обрезки пробелов (HTTP 400)",
+      "server_mode": "normal",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "   ",
+        "role": "client"
+      },
+      "expected": {
+        "http_status": 400,
+        "status_or_error": "empty_query"
+      },
+      "actual": {
+        "http_status": 400,
+        "status_or_error": "empty_query"
+      },
+      "latency_ms": 1.94,
+      "passed": true,
+      "output": {
+        "status": "error",
+        "error": "empty_query",
+        "message": "После удаления внешних пробелов запрос должен содержать не менее 1 символа."
+      }
+    },
+    {
+      "step_id": "intent_no_match_en",
+      "title": "Отсутствие совпадений: запрос на другом языке («my subscription»)",
+      "server_mode": "normal",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "my subscription",
+        "role": "client"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "no_match"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "no_match"
+      },
+      "latency_ms": 1.59,
+      "passed": true,
+      "output": {
+        "request_id": "req-ac0a8c6a6f7e",
+        "status": "no_match",
+        "model": "word_tfidf_plus_lexicon",
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0",
+        "config_hash": "a57bfab310c73b78",
+        "role": "client",
+        "query": "my subscription",
+        "applied_lexicon": [],
+        "suggestions": [],
+        "human_decision_required": true,
+        "fallback_action": "manual_menu",
+        "mode": "normal",
+        "degraded": false,
+        "degraded_reason": null,
+        "fallback_mode": null,
+        "message": "Слов запроса нет ни в обучающем индексе train, ни в словаре знаний. Уточните запрос или откройте ручное меню.",
+        "alpha_version": "0.1.0-alpha",
+        "lexicon_available": true
+      }
+    },
+    {
+      "step_id": "intent_off_topic",
+      "title": "Посторонний запрос вне темы платформы («погода завтра», R2)",
+      "server_mode": "normal",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "погода завтра",
+        "role": "client"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "off_topic"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "off_topic"
+      },
+      "latency_ms": 2.36,
+      "passed": true,
+      "output": {
+        "request_id": "req-52b3e4da5532",
+        "status": "off_topic",
+        "model": "word_tfidf_plus_lexicon",
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0",
+        "config_hash": "a57bfab310c73b78",
+        "role": "client",
+        "query": "погода завтра",
+        "applied_lexicon": [],
+        "suggestions": [],
+        "human_decision_required": true,
+        "fallback_action": "manual_menu",
+        "mode": "normal",
+        "degraded": false,
+        "degraded_reason": null,
+        "fallback_mode": null,
+        "message": "Запрос отнесён к категории вне темы платформы (other). Переход не выполняется; открыто ручное меню.",
+        "alpha_version": "0.1.0-alpha",
+        "lexicon_available": true
+      }
+    },
+    {
+      "step_id": "health_fallback",
+      "title": "Контролируемый отказ словаря: проверка /health (--simulate-failure)",
+      "server_mode": "fallback",
+      "method": "GET",
+      "path": "/health",
+      "input": null,
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "ok"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "ok"
+      },
+      "latency_ms": 2.87,
+      "passed": true,
+      "output": {
+        "status": "ok",
+        "config_id": "lab13-alpha-v1",
+        "config_hash": "a57bfab310c73b78",
+        "model": "word_tfidf_plus_lexicon",
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0",
+        "lexicon_hash": "40f43043b5fc364f",
+        "train_size": 193,
+        "verified_train_size": 193,
+        "vocab_size": 258,
+        "feedback_events": 1,
+        "pending_review_events": 0,
+        "alpha_version": "0.1.0-alpha",
+        "mode": "fallback",
+        "simulate_failure": true,
+        "lexicon_available": false,
+        "degraded_reason": "lexicon_unavailable_simulated",
+        "index_scope": "train_only"
+      }
+    },
+    {
+      "step_id": "intent_fallback_synonym_lost",
+      "title": "Резервный режим: синоним «абонемент» без словаря -> честный fallback в manual_menu",
+      "server_mode": "fallback",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "абонемент",
+        "role": "client"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "fallback"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "fallback"
+      },
+      "latency_ms": 1.95,
+      "passed": true,
+      "output": {
+        "request_id": "req-eee5c491f1ef",
+        "status": "fallback",
+        "mode": "fallback",
+        "degraded": true,
+        "degraded_reason": "lexicon_unavailable_simulated",
+        "fallback_mode": "manual_menu_only",
+        "message": "Словарь синонимов временно недоступен; по буквальному поиску совпадений нет. Уточните формулировку или откройте раздел через штатное ручное меню.",
+        "model": "word_tfidf_plus_lexicon",
+        "model_version": "1.1",
+        "alpha_version": "0.1.0-alpha",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0",
+        "lexicon_available": false,
+        "config_hash": "a57bfab310c73b78",
+        "role": "client",
+        "query": "абонемент",
+        "applied_lexicon": [],
+        "suggestions": [],
+        "human_decision_required": true,
+        "fallback_action": "manual_menu"
+      }
+    },
+    {
+      "step_id": "intent_fallback_literal_preserved",
+      "title": "Резервный режим: «цена абонемента» -> fallback с сохранённой карточкой буквального TF-IDF",
+      "server_mode": "fallback",
+      "method": "POST",
+      "path": "/intent",
+      "input": {
+        "text": "цена абонемента",
+        "role": "client"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "fallback"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "fallback"
+      },
+      "latency_ms": 3.12,
+      "passed": true,
+      "output": {
+        "request_id": "req-f3b25f977638",
+        "status": "fallback",
+        "mode": "fallback",
+        "degraded": true,
+        "degraded_reason": "lexicon_unavailable_simulated",
+        "fallback_mode": "literal_tfidf_only",
+        "message": "Словарь синонимов временно недоступен; использован резервный буквальный TF-IDF. Можно подтвердить найденную карточку или перейти в штатное ручное меню.",
+        "model": "word_tfidf_plus_lexicon",
+        "model_version": "1.1",
+        "alpha_version": "0.1.0-alpha",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0",
+        "lexicon_available": false,
+        "config_hash": "a57bfab310c73b78",
+        "role": "client",
+        "query": "цена абонемента",
+        "applied_lexicon": [],
+        "suggestions": [
+          {
+            "intent": "subscription",
+            "label": "Подписка и оплата",
+            "action": "navigate",
+            "target": "/Profile?menu=subscription",
+            "score": 0.707107,
+            "matched_query_id": "Q184",
+            "matched_text": "срок абонемента",
+            "record_status": "verified",
+            "selection_basis": "exact_train_words",
+            "shared_words": [
+              "абонемента"
+            ],
+            "source": "navigator_lab/data/intents_clean_v2.csv#train"
+          }
+        ],
+        "human_decision_required": true,
+        "fallback_action": "manual_menu"
+      }
+    },
+    {
+      "step_id": "feedback_select_in_fallback",
+      "title": "Завершение полезного действия в резервном режиме (select -> recorded)",
+      "server_mode": "fallback",
+      "method": "POST",
+      "path": "/feedback",
+      "input": {
+        "request_id": "req-f3b25f977638",
+        "record_id": "Q184",
+        "action": "select",
+        "actor_role": "client",
+        "selected_intent": "subscription"
+      },
+      "expected": {
+        "http_status": 200,
+        "status_or_error": "recorded"
+      },
+      "actual": {
+        "http_status": 200,
+        "status_or_error": "recorded"
+      },
+      "latency_ms": 3.34,
+      "passed": true,
+      "output": {
+        "status": "recorded",
+        "event_id": "fb-0002",
+        "record_id": "Q184",
+        "current_record_label": "subscription",
+        "action": "select",
+        "actor_role": "client",
+        "selected_intent": "subscription",
+        "proposed_intent": null,
+        "review_status": "recorded",
+        "reviewer_role": null,
+        "model_updated": false,
+        "dataset_modified": false,
+        "ui_next_step": "/Profile?menu=subscription",
+        "explanation": "Выбор кнопки подтверждён пользователем и сохранён в журнале событий."
+      }
+    }
+  ],
+  "runtime_feedback_log": {
+    "status": "ok",
+    "total_events": 2,
+    "pending_review": 0,
+    "recorded": 2,
+    "auto_training_enabled": false,
+    "events": [
+      {
+        "event_id": "fb-0001",
+        "request_id": "req-c90630c824f1",
+        "record_id": "Q184",
+        "current_record_label": "subscription",
+        "action": "select",
+        "actor_role": "client",
+        "selected_intent": "subscription",
+        "proposed_intent": null,
+        "note": null,
+        "review_status": "recorded",
+        "reviewer_role": null,
+        "model_updated": false,
+        "dataset_modified": false,
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0"
+      },
+      {
+        "event_id": "fb-0002",
+        "request_id": "req-f3b25f977638",
+        "record_id": "Q184",
+        "current_record_label": "subscription",
+        "action": "select",
+        "actor_role": "client",
+        "selected_intent": "subscription",
+        "proposed_intent": null,
+        "note": null,
+        "review_status": "recorded",
+        "reviewer_role": null,
+        "model_updated": false,
+        "dataset_modified": false,
+        "model_version": "1.1",
+        "data_version": "60d80a7acb7eb7fa",
+        "lexicon_version": "1.0"
+      }
+    ]
+  }
+}

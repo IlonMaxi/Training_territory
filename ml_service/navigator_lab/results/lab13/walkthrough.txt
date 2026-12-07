@@ -1,0 +1,61 @@
+=== Training Territory AI Navigator: Alpha Walkthrough (Lab 13) ===
+Сервер 1 (обычный режим): python -m navigator_lab.lab13.server --port 8767
+Индекс: только train (193 фразы, intents_clean_v2.csv, 60d80a7acb7eb7fa)
+
+[01] Проверка готовности локального Alpha API (/health)
+  $ GET /health  (режим: normal)
+  -> HTTP 200 [OK] (3.00 мс): status=ok, mode=normal, lexicon_available=True, train=193, data=60d80a7acb7eb7fa
+
+[02] Нормальный запрос со словарём знаний («абонемент»)
+  $ POST /intent  (режим: normal)
+  body: {"text": "абонемент", "role": "client"}
+  -> HTTP 200 [OK] (2.00 мс): status=ok -> subscription(Q184) | record_status=verified, basis=lexicon_normalized, source=navigator_lab/data/intents_clean_v2.csv#train
+
+[03] Подтверждение выбора карточки клиентом (select -> /Profile?menu=subscription)
+  $ POST /feedback  (режим: normal)
+  body: {"request_id": "req-c90630c824f1", "record_id": "Q184", "action": "select", "actor_role": "client", "selected_intent": "subscription"}
+  -> HTTP 200 [OK] (3.86 мс): status=recorded, event_id=fb-0001, ui_next_step=/Profile?menu=subscription, model_updated=False
+
+[04] Ошибка ввода: пустая строка после обрезки пробелов (HTTP 400)
+  $ POST /intent  (режим: normal)
+  body: {"text": "   ", "role": "client"}
+  -> HTTP 400 [OK] (1.94 мс): error=empty_query (После удаления внешних пробелов запрос должен содержать не менее 1 символа.)
+
+[05] Отсутствие совпадений: запрос на другом языке («my subscription»)
+  $ POST /intent  (режим: normal)
+  body: {"text": "my subscription", "role": "client"}
+  -> HTTP 200 [OK] (1.59 мс): status=no_match -> [] (fallback_action=manual_menu)
+
+[06] Посторонний запрос вне темы платформы («погода завтра», R2)
+  $ POST /intent  (режим: normal)
+  body: {"text": "погода завтра", "role": "client"}
+  -> HTTP 200 [OK] (2.36 мс): status=off_topic -> [] (fallback_action=manual_menu)
+
+
+--- Переключение на контролируемый резервный режим ---
+Сервер 2: python -m navigator_lab.lab13.server --port 8768 --simulate-failure
+
+[07] Контролируемый отказ словаря: проверка /health (--simulate-failure)
+  $ GET /health  (режим: fallback)
+  -> HTTP 200 [OK] (2.87 мс): status=ok, mode=fallback, lexicon_available=False, train=193, data=60d80a7acb7eb7fa
+
+[08] Резервный режим: синоним «абонемент» без словаря -> честный fallback в manual_menu
+  $ POST /intent  (режим: fallback)
+  body: {"text": "абонемент", "role": "client"}
+  -> HTTP 200 [OK] (1.95 мс): status=fallback, fallback_mode=manual_menu_only -> [] (fallback_action=manual_menu)
+
+[09] Резервный режим: «цена абонемента» -> fallback с сохранённой карточкой буквального TF-IDF
+  $ POST /intent  (режим: fallback)
+  body: {"text": "цена абонемента", "role": "client"}
+  -> HTTP 200 [OK] (3.12 мс): status=fallback, fallback_mode=literal_tfidf_only -> subscription(Q184) | record_status=verified, basis=exact_train_words, source=navigator_lab/data/intents_clean_v2.csv#train
+
+[10] Завершение полезного действия в резервном режиме (select -> recorded)
+  $ POST /feedback  (режим: fallback)
+  body: {"request_id": "req-f3b25f977638", "record_id": "Q184", "action": "select", "actor_role": "client", "selected_intent": "subscription"}
+  -> HTTP 200 [OK] (3.34 мс): status=recorded, event_id=fb-0002, ui_next_step=/Profile?menu=subscription, model_updated=False
+
+=== Итог проверки целостности и журнала ===
+Событий в runtime/feedback.json: 2 (recorded=2, pending_review=0)
+Корпус clean v2 неизменен: True (60d80a7acb7eb7fa)
+Словарь lexicon_v1 неизменен: True (95b82eee46b7e7eb)
+Все состояния проверены (ok, recorded, HTTP 400, no_match, off_topic, fallback).
