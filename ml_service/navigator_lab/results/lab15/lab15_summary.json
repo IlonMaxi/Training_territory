@@ -1,0 +1,174 @@
+{
+  "lab": "lab15",
+  "is_simulated_pilot": true,
+  "real_users_tested": false,
+  "alpha_version": "0.1.0-alpha",
+  "config_hash": "a57bfab310c73b78",
+  "data_version": "60d80a7acb7eb7fa",
+  "lexicon_sha16": "95b82eee46b7e7eb",
+  "pilot_walkthrough_sha16": "5b16b6cf2794a2f3",
+  "sessions_count": 5,
+  "task_outcomes": {
+    "T1_completed": 5,
+    "T1_total": 5,
+    "T2_completed": 3,
+    "T2_total": 5,
+    "T3_completed": 1,
+    "T3_total": 1,
+    "moderator_help_events": 1
+  },
+  "ui_gap_audit": {
+    "ui_file": "lab13\\ui.py",
+    "module_file": "lab13\\module.py",
+    "allowed_client_count": 10,
+    "ui_manual_client_count": 5,
+    "missing_manual_client_intents": [
+      "chat",
+      "feedback",
+      "settings",
+      "support",
+      "trainer"
+    ],
+    "allowed_trainer_count": 10,
+    "ui_manual_trainer_count": 4,
+    "missing_manual_trainer_intents": [
+      "chat",
+      "feedback",
+      "progress",
+      "settings",
+      "support",
+      "trainer"
+    ],
+    "exposes_raw_score_label": true,
+    "exposes_verified_badge": true,
+    "has_correct_button_in_ui": false,
+    "has_reject_button_in_ui": false,
+    "no_match_mentions_russian_only": false,
+    "no_match_mentions_typos": false
+  },
+  "backlog_counts": {
+    "total": 6,
+    "P1": 4,
+    "P2": 2
+  },
+  "backlog": [
+    {
+      "id": "B1",
+      "priority": "P1",
+      "linked_observations": [
+        "O1",
+        "O6"
+      ],
+      "linked_sessions": [
+        "U1",
+        "U4"
+      ],
+      "linked_risks": [
+        "RK5"
+      ],
+      "problem": "Числовое поле score (0.707107 / 1.0) трактуется как вероятность правильного ответа.",
+      "change": "Скрыть сырой score с основной кнопки или заменить подпись на «Текстовое сходство по словарю (не вероятность)» и перенести число в технический спойлер.",
+      "expected_effect": "Участник объясняет, что карточка подобрана по совпадению слов, а не с вероятностью 71% или 100%.",
+      "verification": "Повторный пост-вопрос о значении совпадения в реальных сессиях (0 ложных трактовок как вероятности) и проверка разметки ui.py автотестом."
+    },
+    {
+      "id": "B2",
+      "priority": "P1",
+      "linked_observations": [
+        "O2"
+      ],
+      "linked_sessions": [
+        "U2"
+      ],
+      "linked_risks": [
+        "RK1",
+        "RK9"
+      ],
+      "problem": "Внутренний статус допуска эталона «Допуск: verified» путают с оплаченным доступом или медицинской проверкой раздела.",
+      "change": "Убрать технический бейдж verified с пользовательской карточки либо заменить на «Проверенный шаблон навигации · переход только по клику; права и условия проверяет платформа».",
+      "expected_effect": "Участник различает учебную/навигационную подсказку и фактическое разрешение доступа или медицинскую рекомендацию.",
+      "verification": "Контрольный вопрос после T1 в реальных сессиях («что означает проверенный статус?») и проверка отсутствия сырого бейджа verified в ui.py."
+    },
+    {
+      "id": "B3",
+      "priority": "P1",
+      "linked_observations": [
+        "O4",
+        "O8"
+      ],
+      "linked_sessions": [
+        "U3",
+        "U5"
+      ],
+      "linked_risks": [
+        "RK6"
+      ],
+      "problem": "При статусе no_match пользователь не видит ограничений по русскому языку и опечаткам и зацикливается на повторном вводе.",
+      "change": "Обновить текст no_match: явно указать «Поддерживается только русский язык без опечаток», показать 2 примера запросов («абонемент», «расписание») и подсветить переход в ручное меню.",
+      "expected_effect": "Участник самостоятельно переформулирует запрос на русский язык без опечаток или осознанно выбирает раздел в ручном меню в пределах лимита.",
+      "verification": "Автотест текста ответа no_match + повтор задания T2 на реальных сессиях (снижение лимитных срывов)."
+    },
+    {
+      "id": "B4",
+      "priority": "P1",
+      "linked_observations": [
+        "O8"
+      ],
+      "linked_sessions": [
+        "U5"
+      ],
+      "linked_risks": [
+        "RK6"
+      ],
+      "problem": "Резервный блок MANUAL_SECTIONS в lab13/ui.py содержит только 5 из 10 разделов для client и 4 из 10 для trainer (отсутствует settings и др.).",
+      "change": "Генерировать список кнопок ручного меню из полного перечня разрешённых разделов config.json для выбранной роли (10/10 для client и 10/10 для trainer).",
+      "expected_effect": "Любой разрешённый раздел достижим через резервный сценарий manual_menu даже при no_match, off_topic или fallback.",
+      "verification": "Автотест совпадения списка кнопок MANUAL_SECTIONS с destinations config.json по обеим ролям + проверка T2 с опечаткой на разделе settings."
+    },
+    {
+      "id": "B5",
+      "priority": "P2",
+      "linked_observations": [
+        "O5"
+      ],
+      "linked_sessions": [
+        "U4"
+      ],
+      "linked_risks": [
+        "RK4",
+        "RK5"
+      ],
+      "problem": "В веб-панели нет кнопок reject/correct, а статус pending_review не объясняет, почему модель не изменилась сразу.",
+      "change": "Добавить действия «Не подошло» (reject) и «Предложить другой раздел» (correct) в ui.py с пояснением: «Правка отправлена куратору на проверку; текущая выдача обновится только после ревизии».",
+      "expected_effect": "Участник оформляет правку без подсказки модератора и понимает роль офлайн-проверки куратором.",
+      "verification": "Выполнение T3 в реальных сессиях без вмешательства модератора и верный ответ на пост-вопрос о pending_review."
+    },
+    {
+      "id": "B6",
+      "priority": "P2",
+      "linked_observations": [
+        "O3",
+        "O7"
+      ],
+      "linked_sessions": [
+        "U2",
+        "U5"
+      ],
+      "linked_risks": [
+        "RK2",
+        "RK5",
+        "RK6"
+      ],
+      "problem": "Технические коды role_restricted_manual_menu и отсутствие пояснения совпавших слов снижают понятность выдачи.",
+      "change": "Перевести баннер ролевого отката на понятный язык («Раздел недоступен для выбранной роли») и показывать в карточке совпавшие слова (shared_words) и замену словаря в понятном виде.",
+      "expected_effect": "Участник отличает ролевое ограничение от сбоя сервера и понимает, почему показана каждая из 3 карточек.",
+      "verification": "Отсутствие вопросов «сломался ли сервер?» на T2 и корректное объяснение причины показа карточки в пост-интервью."
+    }
+  ],
+  "new_risk_added": "RK9",
+  "updated_risks": [
+    "RK5",
+    "RK6"
+  ],
+  "real_sessions_planned": 5
+}

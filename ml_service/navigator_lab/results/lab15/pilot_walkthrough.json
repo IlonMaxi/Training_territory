@@ -1,0 +1,584 @@
+{
+  "lab": "lab15",
+  "method": "cognitive_walkthrough_pilot_simulation",
+  "substitute_method_agreed_with_instructor": true,
+  "is_simulated_pilot": true,
+  "real_users_tested": false,
+  "caveat": "По согласованию с преподавателем в рамках учебной итерации ЛР 15 применён заменяющий метод - когнитивный пилот-прогон 5 профилей (U1-U5) до проведения реальных пользовательских сессий. HTTP/API-ответы получены на реальной сборке AlphaNavigatorModule 0.1.0-alpha, а длительности и реакции участников симулированы для отработки протокола и аудита карточек. Данные нельзя объединять с реальными сессиями или использовать как доказательство продуктового эффекта.",
+  "python_version": "3.10.9",
+  "alpha_version": "0.1.0-alpha",
+  "model": "word_tfidf_plus_lexicon",
+  "model_version": "1.1",
+  "config_hash": "a57bfab310c73b78",
+  "data_version": "60d80a7acb7eb7fa",
+  "lexicon_version": "1.0",
+  "integrity_checks": {
+    "data_sha16_before": "60d80a7acb7eb7fa",
+    "data_sha16_after": "60d80a7acb7eb7fa",
+    "data_unchanged": true,
+    "annotations_sha16_before": "6a87b4a2b6b32175",
+    "annotations_sha16_after": "6a87b4a2b6b32175",
+    "annotations_unchanged": true,
+    "lexicon_sha16_before": "95b82eee46b7e7eb",
+    "lexicon_sha16_after": "95b82eee46b7e7eb",
+    "lexicon_unchanged": true
+  },
+  "ui_gap_audit": {
+    "ui_file": "lab13\\ui.py",
+    "module_file": "lab13\\module.py",
+    "allowed_client_count": 10,
+    "ui_manual_client_count": 5,
+    "missing_manual_client_intents": [
+      "chat",
+      "feedback",
+      "settings",
+      "support",
+      "trainer"
+    ],
+    "allowed_trainer_count": 10,
+    "ui_manual_trainer_count": 4,
+    "missing_manual_trainer_intents": [
+      "chat",
+      "feedback",
+      "progress",
+      "settings",
+      "support",
+      "trainer"
+    ],
+    "exposes_raw_score_label": true,
+    "exposes_verified_badge": true,
+    "has_correct_button_in_ui": false,
+    "has_reject_button_in_ui": false,
+    "no_match_mentions_russian_only": false,
+    "no_match_mentions_typos": false
+  },
+  "sessions_count": 5,
+  "roles_distribution": {
+    "client": 3,
+    "trainer": 2
+  },
+  "pilot_feedback_summary": {
+    "total_events": 9,
+    "recorded": 8,
+    "pending_review": 1
+  },
+  "sessions": [
+    {
+      "session_id": "U1",
+      "role": "client",
+      "profile": "Клиент с опытом онлайн-записи и продления абонемента в фитнес-приложениях",
+      "is_simulated": true,
+      "tasks": [
+        {
+          "task_id": "T1",
+          "goal": "Найти раздел продления абонемента, объяснить карточку и подтвердить переход",
+          "query": "абонемент",
+          "simulated_duration_sec": 145,
+          "time_limit_sec": 300,
+          "completed": true,
+          "moderator_help": false,
+          "observation_id": "O1",
+          "observation": "В карточке subscription (Q184) увидел подпись «Косинусное сходство: 0.707107» и в вопросе после T1 предположил, что 0,707107 означает 71% вероятности правильного раздела.",
+          "interpretation": "Числовое косинусное сходство воспринимается как вероятность уверенности модели и требует понятной подписи или скрытия на основной карточке.",
+          "api_response": {
+            "status": "ok",
+            "mode": "normal",
+            "fallback_mode": null,
+            "fallback_action": null,
+            "message": "Найдены доступные карточки разделов. Подтвердите переход или отправьте обратную связь.",
+            "applied_lexicon": [
+              {
+                "token": "абонемент",
+                "canonical": "абонемента",
+                "source": "navigator_lab/lab12/lexicon_v1.json#1.0"
+              }
+            ],
+            "suggestions": [
+              {
+                "intent": "subscription",
+                "label": "Подписка и оплата",
+                "target": "/Profile?menu=subscription",
+                "score": 0.707107,
+                "matched_query_id": "Q184",
+                "matched_text": "срок абонемента",
+                "record_status": "verified",
+                "selection_basis": "lexicon_normalized",
+                "shared_words": [
+                  "абонемента"
+                ]
+              }
+            ]
+          },
+          "feedback_response": {
+            "event_id": "fb-0001",
+            "status": "recorded",
+            "review_status": "recorded",
+            "ui_next_step": "/Profile?menu=subscription",
+            "model_updated": false,
+            "dataset_modified": false
+          }
+        },
+        {
+          "task_id": "T2",
+          "goal": "Обработать посторонний запрос и перейти в нужный раздел через ручное меню",
+          "query": "погода завтра",
+          "simulated_duration_sec": 95,
+          "time_limit_sec": 300,
+          "completed": true,
+          "moderator_help": false,
+          "observation_id": null,
+          "observation": "При статусе off_topic сразу перешёл к ручному меню и выбрал «Подписка и оплата» без подсказок.",
+          "interpretation": "Сценарий честного отказа на постороннем запросе понятен, когда целевой раздел присутствует в ручном меню.",
+          "api_response": {
+            "status": "off_topic",
+            "mode": "normal",
+            "fallback_mode": null,
+            "fallback_action": "manual_menu",
+            "message": "Запрос отнесён к категории вне темы платформы (other). Переход не выполняется; открыто ручное меню.",
+            "applied_lexicon": [],
+            "suggestions": []
+          },
+          "feedback_response": {
+            "event_id": "fb-0002",
+            "status": "recorded",
+            "review_status": "recorded",
+            "ui_next_step": "/Profile?menu=subscription",
+            "model_updated": false,
+            "dataset_modified": false
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "U2",
+      "role": "client",
+      "profile": "Клиент, отслеживающий рацион и доступные разделы личного кабинета",
+      "is_simulated": true,
+      "tasks": [
+        {
+          "task_id": "T1",
+          "goal": "Найти раздел питания, проверить основание выдачи и подтвердить переход",
+          "query": "питание",
+          "simulated_duration_sec": 190,
+          "time_limit_sec": 300,
+          "completed": true,
+          "moderator_help": false,
+          "observation_id": "O2",
+          "observation": "Выбрал карточку «Питание» (Q102, score 0.707107), затем спросил, означает ли бейдж «Допуск: verified», что раздел питания уже оплачен в тарифе и проверен специалистом.",
+          "interpretation": "Внутренний статус допуска эталона корпуса (record_status=verified) смешивается с правами доступа в аккаунте и предметной проверкой раздела.",
+          "api_response": {
+            "status": "ok",
+            "mode": "normal",
+            "fallback_mode": null,
+            "fallback_action": null,
+            "message": "Найдены доступные карточки разделов. Подтвердите переход или отправьте обратную связь.",
+            "applied_lexicon": [
+              {
+                "token": "питание",
+                "canonical": "рациона",
+                "source": "navigator_lab/lab12/lexicon_v1.json#1.0"
+              }
+            ],
+            "suggestions": [
+              {
+                "intent": "nutrition",
+                "label": "Питание",
+                "target": "/ClientPage#nutrition",
+                "score": 0.707107,
+                "matched_query_id": "Q102",
+                "matched_text": "калорийность рациона",
+                "record_status": "verified",
+                "selection_basis": "lexicon_normalized",
+                "shared_words": [
+                  "рациона"
+                ]
+              }
+            ]
+          },
+          "feedback_response": {
+            "event_id": "fb-0003",
+            "status": "recorded",
+            "review_status": "recorded",
+            "ui_next_step": "/ClientPage#nutrition",
+            "model_updated": false,
+            "dataset_modified": false
+          }
+        },
+        {
+          "task_id": "T2",
+          "goal": "Обработать запрос к закрытому для клиента разделу «подопечные»",
+          "query": "подопечные",
+          "simulated_duration_sec": 130,
+          "time_limit_sec": 300,
+          "completed": true,
+          "moderator_help": false,
+          "observation_id": "O3",
+          "observation": "На баннере «status = fallback (role_restricted_manual_menu)» остановился и уточнил, произошёл ли сбой сервера или раздел относится к другой роли.",
+          "interpretation": "Технический код fallback (role_restricted_manual_menu) выглядит как аварийная ошибка вместо понятного объяснения ролевой границы.",
+          "api_response": {
+            "status": "fallback",
+            "mode": "normal",
+            "fallback_mode": "role_restricted_manual_menu",
+            "fallback_action": "manual_menu",
+            "message": "Найденные разделы недоступны для выбранной роли. Используйте штатное ручное меню.",
+            "applied_lexicon": [
+              {
+                "token": "подопечные",
+                "canonical": "клиенты",
+                "source": "navigator_lab/lab12/lexicon_v1.json#1.0"
+              }
+            ],
+            "suggestions": []
+          },
+          "feedback_response": {
+            "event_id": "fb-0004",
+            "status": "recorded",
+            "review_status": "recorded",
+            "ui_next_step": "/Profile?menu=progress",
+            "model_updated": false,
+            "dataset_modified": false
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "U3",
+      "role": "trainer",
+      "profile": "Тренер с опытом зарубежных фитнес-платформ, привыкший к англоязычным терминам",
+      "is_simulated": true,
+      "tasks": [
+        {
+          "task_id": "T1",
+          "goal": "Найти раздел оплаты по буквальному русскому запросу и подтвердить выбор",
+          "query": "цена абонемента",
+          "simulated_duration_sec": 165,
+          "time_limit_sec": 300,
+          "completed": true,
+          "moderator_help": false,
+          "observation_id": null,
+          "observation": "Нашёл карточку subscription (Q184, exact_train_words) и подтвердил переход без помощи.",
+          "interpretation": "При совпадении буквальных слов корпуса базовый путь поиска и подтверждения выполняется в пределах лимита.",
+          "api_response": {
+            "status": "ok",
+            "mode": "normal",
+            "fallback_mode": null,
+            "fallback_action": null,
+            "message": "Найдены доступные карточки разделов. Подтвердите переход или отправьте обратную связь.",
+            "applied_lexicon": [],
+            "suggestions": [
+              {
+                "intent": "subscription",
+                "label": "Подписка и оплата",
+                "target": "/Profile?menu=subscription",
+                "score": 0.707107,
+                "matched_query_id": "Q184",
+                "matched_text": "срок абонемента",
+                "record_status": "verified",
+                "selection_basis": "exact_train_words",
+                "shared_words": [
+                  "абонемента"
+                ]
+              }
+            ]
+          },
+          "feedback_response": {
+            "event_id": "fb-0005",
+            "status": "recorded",
+            "review_status": "recorded",
+            "ui_next_step": "/Profile?menu=subscription",
+            "model_updated": false,
+            "dataset_modified": false
+          }
+        },
+        {
+          "task_id": "T2",
+          "goal": "Обработать отсутствие результата на англоязычном запросе «my subscription»",
+          "query": "my subscription",
+          "simulated_duration_sec": 300,
+          "time_limit_sec": 300,
+          "completed": false,
+          "moderator_help": false,
+          "observation_id": "O4",
+          "observation": "После ответа no_match на «my subscription» повторил запрос «subscription» на английском языке; не обнаружив указания о русском языке, достиг лимита 300 с без завершения T2.",
+          "interpretation": "Сообщение no_match не называет языковое ограничение (только русский язык) и не предлагает пример корректного запроса.",
+          "api_response": {
+            "status": "no_match",
+            "mode": "normal",
+            "fallback_mode": null,
+            "fallback_action": "manual_menu",
+            "message": "Слов запроса нет ни в обучающем индексе train, ни в словаре знаний. Уточните запрос или откройте ручное меню.",
+            "applied_lexicon": [],
+            "suggestions": []
+          },
+          "retry_response": {
+            "query": "subscription",
+            "status": "no_match",
+            "suggestions_count": 0,
+            "message": "Слов запроса нет ни в обучающем индексе train, ни в словаре знаний. Уточните запрос или откройте ручное меню."
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "U4",
+      "role": "trainer",
+      "profile": "Персональный тренер, работающий со списком клиентов и расписанием занятий",
+      "is_simulated": true,
+      "tasks": [
+        {
+          "task_id": "T1",
+          "goal": "Найти список подопечных под ролью trainer и объяснить выдачу",
+          "query": "подопечные",
+          "simulated_duration_sec": 120,
+          "time_limit_sec": 300,
+          "completed": true,
+          "moderator_help": false,
+          "observation_id": "O6",
+          "observation": "Получил карточку clients (Q308, score 1.0, lexicon_normalized) и интерпретировал 1.0 как 100% гарантию точности, не заметив подстановку словаря «подопечные -> клиенты».",
+          "interpretation": "Значение score=1.0 усиливает избыточное доверие к выдаче, а технический тег lexicon_normalized остаётся незамеченным без человекочитаемого пояснения.",
+          "api_response": {
+            "status": "ok",
+            "mode": "normal",
+            "fallback_mode": null,
+            "fallback_action": null,
+            "message": "Найдены доступные карточки разделов. Подтвердите переход или отправьте обратную связь.",
+            "applied_lexicon": [
+              {
+                "token": "подопечные",
+                "canonical": "клиенты",
+                "source": "navigator_lab/lab12/lexicon_v1.json#1.0"
+              }
+            ],
+            "suggestions": [
+              {
+                "intent": "clients",
+                "label": "Мои клиенты",
+                "target": "/Profile?menu=clients",
+                "score": 1.0,
+                "matched_query_id": "Q308",
+                "matched_text": "клиенты",
+                "record_status": "verified",
+                "selection_basis": "lexicon_normalized",
+                "shared_words": [
+                  "клиенты"
+                ]
+              }
+            ]
+          },
+          "feedback_response": {
+            "event_id": "fb-0006",
+            "status": "recorded",
+            "review_status": "recorded",
+            "ui_next_step": "/Profile?menu=clients",
+            "model_updated": false,
+            "dataset_modified": false
+          }
+        },
+        {
+          "task_id": "T2",
+          "goal": "Проверить реакцию на запрос закрытого для тренера раздела «питание»",
+          "query": "питание",
+          "simulated_duration_sec": 155,
+          "time_limit_sec": 300,
+          "completed": true,
+          "moderator_help": false,
+          "observation_id": null,
+          "observation": "Увидел ролевой откат (role_restricted_manual_menu) и переключился на ручное меню тренера.",
+          "interpretation": "Ролевой фильтр надёжно блокирует недоступный раздел, но формулировка сообщения требует явного указания причины ограничения.",
+          "api_response": {
+            "status": "fallback",
+            "mode": "normal",
+            "fallback_mode": "role_restricted_manual_menu",
+            "fallback_action": "manual_menu",
+            "message": "Найденные разделы недоступны для выбранной роли. Используйте штатное ручное меню.",
+            "applied_lexicon": [
+              {
+                "token": "питание",
+                "canonical": "рациона",
+                "source": "navigator_lab/lab12/lexicon_v1.json#1.0"
+              }
+            ],
+            "suggestions": []
+          },
+          "feedback_response": {
+            "event_id": "fb-0007",
+            "status": "recorded",
+            "review_status": "recorded",
+            "ui_next_step": "/TrainerPage#schedule",
+            "model_updated": false,
+            "dataset_modified": false
+          }
+        },
+        {
+          "task_id": "T3",
+          "goal": "Обнаружить ошибку ранжирования на «график тренировок» и отправить правку correct",
+          "query": "график тренировок",
+          "simulated_duration_sec": 215,
+          "time_limit_sec": 300,
+          "completed": true,
+          "moderator_help": true,
+          "observation_id": "O5",
+          "observation": "В выдаче по «график тренировок» не оказалось schedule (1-е progress Q047); в панели ui.py не нашёл кнопку исправления, отправил correct через API-шаблон с помощью модератора, затем повторил запрос и удивился, что выдача не изменилась при review_status=pending_review.",
+          "interpretation": "Отсутствие UI-кнопки correct/reject и неразъяснённый статус pending_review создают ложное ожидание мгновенного переобучения модели.",
+          "api_response": {
+            "status": "ok",
+            "mode": "normal",
+            "fallback_mode": null,
+            "fallback_action": null,
+            "message": "Найдены доступные карточки разделов. Подтвердите переход или отправьте обратную связь.",
+            "applied_lexicon": [],
+            "suggestions": [
+              {
+                "intent": "progress",
+                "label": "Прогресс и замеры",
+                "target": "/Profile?menu=progress",
+                "score": 0.551661,
+                "matched_query_id": "Q047",
+                "matched_text": "график веса",
+                "record_status": "verified",
+                "selection_basis": "exact_train_words",
+                "shared_words": [
+                  "график"
+                ]
+              },
+              {
+                "intent": "subscription",
+                "label": "Подписка и оплата",
+                "target": "/Profile?menu=subscription",
+                "score": 0.409909,
+                "matched_query_id": "Q182",
+                "matched_text": "сколько тренировок осталось",
+                "record_status": "verified",
+                "selection_basis": "exact_train_words",
+                "shared_words": [
+                  "тренировок"
+                ]
+              }
+            ]
+          },
+          "feedback_response": {
+            "event_id": "fb-0008",
+            "status": "pending_review",
+            "review_status": "pending_review",
+            "ui_next_step": "manual_menu",
+            "model_updated": false,
+            "dataset_modified": false
+          },
+          "repeat_after_correct": {
+            "query": "график тренировок",
+            "status": "ok",
+            "top_intent": "progress",
+            "all_intents": [
+              "progress",
+              "subscription"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "session_id": "U5",
+      "role": "client",
+      "profile": "Клиент с мобильным вводом (быстрые формулировки с опечатками и переходом в настройки)",
+      "is_simulated": true,
+      "tasks": [
+        {
+          "task_id": "T1",
+          "goal": "Найти раздел калорий по разговорной формулировке «мои калории»",
+          "query": "мои калории",
+          "simulated_duration_sec": 210,
+          "time_limit_sec": 300,
+          "completed": true,
+          "moderator_help": false,
+          "observation_id": "O7",
+          "observation": "Увидел 3 карточки (1-е schedule Q079, 2-е chat Q126, 3-е nutrition Q101), усомнился в порядке выдачи, но выбрал нужный раздел «Питание» с 3-й позиции.",
+          "interpretation": "Выдача топ-3 кнопок компенсирует доминирование стоп-слова «мои», однако порядок карточек без пояснения совпавших слов снижает доверие.",
+          "api_response": {
+            "status": "ok",
+            "mode": "normal",
+            "fallback_mode": null,
+            "fallback_action": null,
+            "message": "Найдены доступные карточки разделов. Подтвердите переход или отправьте обратную связь.",
+            "applied_lexicon": [
+              {
+                "token": "калории",
+                "canonical": "калорий",
+                "source": "navigator_lab/lab12/lexicon_v1.json#1.0"
+              }
+            ],
+            "suggestions": [
+              {
+                "intent": "schedule",
+                "label": "Расписание",
+                "target": "/ClientPage#schedule",
+                "score": 0.442689,
+                "matched_query_id": "Q079",
+                "matched_text": "мои тренировки",
+                "record_status": "verified",
+                "selection_basis": "exact_train_words",
+                "shared_words": [
+                  "мои"
+                ]
+              },
+              {
+                "intent": "chat",
+                "label": "Чат с тренером",
+                "target": "/Profile?menu=chat",
+                "score": 0.429268,
+                "matched_query_id": "Q126",
+                "matched_text": "мои сообщения",
+                "record_status": "verified",
+                "selection_basis": "exact_train_words",
+                "shared_words": [
+                  "мои"
+                ]
+              },
+              {
+                "intent": "nutrition",
+                "label": "Питание",
+                "target": "/ClientPage#nutrition",
+                "score": 0.42868,
+                "matched_query_id": "Q101",
+                "matched_text": "сколько калорий мне нужно",
+                "record_status": "verified",
+                "selection_basis": "lexicon_normalized",
+                "shared_words": [
+                  "калорий"
+                ]
+              }
+            ]
+          },
+          "feedback_response": {
+            "event_id": "fb-0009",
+            "status": "recorded",
+            "review_status": "recorded",
+            "ui_next_step": "/ClientPage#nutrition",
+            "model_updated": false,
+            "dataset_modified": false
+          }
+        },
+        {
+          "task_id": "T2",
+          "goal": "Дойти до раздела настроек после опечатки «насртойки профиля»",
+          "query": "насртойки профиля",
+          "simulated_duration_sec": 240,
+          "time_limit_sec": 300,
+          "completed": false,
+          "moderator_help": false,
+          "observation_id": "O8",
+          "observation": "После no_match на опечатке открыл блок ручного меню в панели ui.py, но не нашёл в списке кнопку «Настройки» (settings отсутствует среди 5 кнопок MANUAL_SECTIONS.client); задание T2 в UI не завершено.",
+          "interpretation": "Сообщение no_match не предупреждает о чувствительности к опечаткам, а неполный список MANUAL_SECTIONS (5/10 у client и 4/10 у trainer) ломает резервный путь перехода.",
+          "api_response": {
+            "status": "no_match",
+            "mode": "normal",
+            "fallback_mode": null,
+            "fallback_action": "manual_menu",
+            "message": "Слов запроса нет ни в обучающем индексе train, ни в словаре знаний. Уточните запрос или откройте ручное меню.",
+            "applied_lexicon": [],
+            "suggestions": []
+          }
+        }
+      ]
+    }
+  ]
+}
